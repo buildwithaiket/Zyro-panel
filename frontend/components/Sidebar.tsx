@@ -205,12 +205,12 @@ export function Sidebar({
       className={`${widthClasses} border-r flex flex-col ${layoutClasses} overflow-y-auto ${isDark ? 'border-white/10 bg-[#111827]' : 'border-[#000b82] bg-[#000e9c]'}`}
     >
       <div className={`border-b px-4 py-3 ${isDark ? 'border-white/10' : 'border-white/40'}`}>
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center gap-2.5">
           <img
-            src="/OVHcloud_Game_Panel_Logo.png"
-            alt="OVHcloud Game Panel"
+            src="/zyro-logo.svg"
+            alt="Zyro Panel"
             draggable={false}
-            className="h-10 w-auto object-contain brightness-0 invert cursor-pointer select-none"
+            className="h-9 w-9 cursor-pointer select-none"
             onClick={() => {
               const next = logoClickCount + 1;
               if (next >= 5) {
@@ -221,6 +221,10 @@ export function Sidebar({
               }
             }}
           />
+          <div className="min-w-0">
+            <div className="text-sm font-bold tracking-wide text-white">Zyro Panel</div>
+            <span className="rounded bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-semibold tracking-[.16em] text-violet-300">PRO</span>
+          </div>
         </div>
       </div>
 
