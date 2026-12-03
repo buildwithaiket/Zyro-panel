@@ -336,6 +336,26 @@ PY
   tr -dc 'A-Fa-f0-9' </dev/urandom | head -c 96
 }
 
+generate_license_node_id() {
+  if command -v python3 >/dev/null 2>&1; then
+    python3 - <<'PY'
+import hashlib, os, socket
+names = sorted(n for n in os.listdir('/sys/class/net') if n != 'lo')
+mac = 'unknown'
+for name in names:
+    try:
+        candidate = open(f'/sys/class/net/{name}/address', encoding='utf-8').read().strip()
+        if candidate and candidate != '00:00:00:00:00:00':
+            mac = candidate
+            break
+    except OSError:
+        pass
+print(hashlib.sha256((socket.gethostname() + mac).encode()).hexdigest())
+PY
+    return
+  fi
+  die "python3 is required to generate the Zyro license node identifier."
+}
 generate_uuid() {
   if command -v uuidgen >/dev/null 2>&1; then
     uuidgen | tr '[:upper:]' '[:lower:]'
@@ -514,6 +534,10 @@ TELEMETRY_ENABLED=$(escape_env_value "$telemetry_enabled")
 TELEMETRY_API_BASE_URL=$(escape_env_value "$DB_API_BASE_URL")
 VITE_DB_API_BASE_URL=$(escape_env_value "$DB_API_BASE_URL")
 COMPOSE_PROJECT_NAME=$(escape_env_value "$COMPOSE_PROJECT_NAME")
+LICENSE_KEY=
+WORKER_URL=
+ADMIN_SECRET=
+LICENSE_NODE_ID=$(escape_env_value "$LICENSE_NODE_ID")
 EOF
 
   chown root:"$APP_GROUP" "$ENV_FILE"
@@ -684,6 +708,7 @@ main() {
   JWT_SECRET="${GP_JWT_SECRET:-$(generate_secret)}"
   APP_INSTANCE_ID="${GP_APP_INSTANCE_ID:-$(generate_uuid)}"
   APP_INSTANCE_SECRET="${GP_APP_INSTANCE_SECRET:-$(generate_secret)}"
+  LICENSE_NODE_ID="$(generate_license_node_id)"
   if is_true "${GP_TELEMETRY_ENABLED:-1}"; then
     TELEMETRY_ENABLED="true"
   else
