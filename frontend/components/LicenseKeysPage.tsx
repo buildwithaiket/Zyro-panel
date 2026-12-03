@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Login } from './Login';
-import { KeyRound, Copy, Plus, RefreshCw, ShieldAlert, Ban } from 'lucide-react';
+import { Copy, Plus, RefreshCw, ShieldAlert, Ban } from 'lucide-react';
 
 type LicenseKey = { key: string; email: string; node_id: string | null; created: string; expires: string; active: boolean };
 const token = () => localStorage.getItem('auth_token') || '';
