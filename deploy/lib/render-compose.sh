@@ -129,10 +129,16 @@ services:
       TRUST_PROXY: "${TRUST_PROXY}"
       APP_INSTANCE_ID: "${APP_INSTANCE_ID}"
       APP_INSTANCE_SECRET: "${APP_INSTANCE_SECRET}"
+      LICENSE_KEY: "${LICENSE_KEY:-}"
+      WORKER_URL: "${WORKER_URL:-}"
+      ADMIN_SECRET: "${ADMIN_SECRET:-}"
+      LICENSE_NODE_ID: "${LICENSE_NODE_ID:-}"
+      LICENSE_ENV_FILE: /app/config/.env
       TELEMETRY_ENABLED: "${TELEMETRY_ENABLED}"
       TELEMETRY_API_BASE_URL: "${TELEMETRY_API_BASE_URL}"
     volumes:
       - "../data:/data"
+      - "./.env:/app/config/.env"
       - "/var/run/docker.sock:/var/run/docker.sock"
       - "../servers:${GAMEPANEL_APP_ROOT}/servers"
     networks:
