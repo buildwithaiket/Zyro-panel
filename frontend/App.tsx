@@ -2,6 +2,8 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Login } from './components/Login';
 import { LicenseGate } from './components/LicenseGate';
 import { LicenseKeysPage } from './components/LicenseKeysPage';
+import { StatusPage } from './components/StatusPage';
+import { NotFoundPage } from './components/NotFoundPage';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { type GameServer, type ServerPlayers } from './types/gameServer';
 import { apiClient } from './utils/api';
@@ -757,10 +759,13 @@ function AppContent() {
 }
 
 export function App() {
-  const isLicenseAdmin = typeof window !== 'undefined' && window.location.pathname === '/admin/keys';
+  const route = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const isLicenseAdmin = route === '/admin/keys';
+  const isStatus = route === '/status';
+  const isNotFound = !['/', '/index.html', '/admin/keys', '/status'].includes(route);
   return (
     <ThemeProvider>
-      {isLicenseAdmin ? <LicenseKeysPage /> : <LicenseGate><AppContent /></LicenseGate>}
+      {isLicenseAdmin ? <LicenseKeysPage /> : isStatus ? <StatusPage /> : isNotFound ? <NotFoundPage /> : <LicenseGate><AppContent /></LicenseGate>}
     </ThemeProvider>
   );
 }
