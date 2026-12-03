@@ -36,10 +36,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10">
             <AlertTriangle className="h-6 w-6 text-red-400" />
           </div>
-          <h1 className="mb-2 text-lg font-semibold text-white">Something went wrong</h1>
+          <h1 className="mb-2 text-lg font-semibold text-white">Zyro Panel encountered an error</h1>
           <p className="mb-5 text-sm text-gray-400">
-            The interface hit an unexpected error. Reloading usually fixes it. If the problem
-            persists, contact your administrator.
+            The panel encountered an unexpected error. Reload Zyro Panel and try again. If the problem persists, contact Zyro support.
           </p>
           {import.meta.env.DEV && this.state.error && (
             <pre className="mb-5 max-h-40 overflow-auto rounded bg-black/40 p-3 text-left text-xs text-red-300">
