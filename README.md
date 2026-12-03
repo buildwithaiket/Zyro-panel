@@ -1,106 +1,39 @@
-<div align="center">
+# Zyro Panel
 
-# 🎮 OVHcloud Game Panel
+**A self-hosted control panel for deploying and managing game servers.**
 
-### Deploy and manage your game servers in minutes — from one clean, modern web interface.
+Zyro Panel is a branded fork of [OVHcloud Game Panel](https://github.com/ovh/game-panel), built on React, TypeScript, Node.js, Express, SQLite and Docker.
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-![Platform](https://img.shields.io/badge/Platform-Linux-1793D1)
-[![Made by OVHcloud](https://img.shields.io/badge/Made%20by-OVHcloud-000e9c)](https://www.ovhcloud.com/)
+> **Open-source notices:** This project is derived from OVHcloud Game Panel and retains the original Apache License 2.0 terms and upstream attribution. Original OVH copyright and attribution notices remain in place. Zyro-specific additions are separately identified.
 
-<img src="docs/assets/game-panel.png" alt="OVHcloud Game Panel" width="900">
+## Zyro licensing
 
-</div>
+- Price: **₹199 per server / month**
+- Trial: **No free trial**
+- License delivery: manually issued by the operator
+- Contact: **contact_aniket.banerjee@gmail.com**
+- License format: `ZYRO-XXXX-XXXX-XXXX`
 
-<br>
+A license binds to the first server that activates it. License verification uses a separate Cloudflare Worker and KV namespace. See [license-worker](license-worker/) and [the selling guide](docs/ZYRO-PANEL-SELLING.md).
 
-OVHcloud Game Panel is an **open-source, self-hosted** control panel to deploy, run, and monitor your game servers — **without ever touching the command line**. Spin up a Minecraft, Counter-Strike 2, Hytale, Palworld, Project Zomboid, Rust, Valheim or Garry's Mod server in a few clicks, then manage its files, backups, player access, and performance from a single modern dashboard. 🚀
+## Installation
 
-## ✨ Features
+Follow the existing Linux installation flow in `deploy/install.sh`. The installer configures the panel and does not ask for a license key. After installation, open the panel and enter the key supplied by Zyro support.
 
-- 🎛️ Complete server lifecycle management (create, start, stop, restart…).
-- 📊 Live status, logs, metrics, and installation tracking.
-- 👥 Live player counts and online player lists.
-- 🕹️ Interactive in-browser game console.
-- 📁 Powerful built-in file manager.
-- 💾 One-click backups and restores.
-- 🧩 In-panel mods installation.
-- ⏰ Flexible task scheduling.
-- 🐳 Advanced container configuration.
-- 🔐 Fine-grained user permissions.
-- 📈 Real-time host monitoring.
-- 💻 Integrated container terminal.
-- 🔄 Built-in one-click panel updater.
+Set `WORKER_URL` in `deploy/.env` to your deployed Worker URL. Keep `ADMIN_SECRET` empty on customer installations. Only your private operator installation may hold the Worker admin secret. The installer intentionally does not prompt for a license key.\n\n### Deploy the license Worker\n\n1. Create a Cloudflare KV namespace named `LICENSES`.\n2. Put its namespace ID in `license-worker/wrangler.toml`.\n3. From `license-worker/`, run `npx wrangler secret put ADMIN_SECRET` and set a long random secret.\n4. Deploy with `npx wrangler deploy`.\n5. Set the resulting HTTPS Worker URL in the private operator panel and each customer installation's `WORKER_URL`.\n6. Set `ADMIN_SECRET` only in the private operator panel's `deploy/.env`. Keep it empty on all customer servers.\n7. Restart the backend stack after editing `.env` so Docker receives the updated environment.\n\nThe operator's private instance must also have an active Zyro license. The key manager is available at `/admin/keys`; the public health page is at `/status`. 
 
-## 🕹️ Supported games
+## Project structure
 
-**Natively supported**, ready to deploy with OVHcloud-maintained images:
+- `frontend/`: React + Vite interface.
+- `backend/`: Express API, background services and SQLite.
+- `deploy/`: Docker Compose and installation scripts.
+- `license-worker/`: Cloudflare Worker and KV-backed license API.
+- `docs/ZYRO-PANEL-SELLING.md`: manual license sales workflow.
 
-- **Minecraft** — Java Edition, Paper, Fabric, NeoForge, Forge, and Bedrock Edition
-- **Counter-Strike 2**
-- **Hytale**
-- **Palworld**
-- **Project Zomboid**
-- **Rust**
-- **Valheim**
-- **Garry's Mod**
+## Build and development
 
-**And many more.** Game Panel integrates the full [LinuxGSM](https://linuxgsm.com/servers/) library, giving you a huge catalogue of additional dedicated game servers out of the box.
+Use the package scripts in the respective `backend` and `frontend` directories. See the upstream documentation for the original game-server and deployment capabilities.
 
-Your game isn't listed? You can also **add any external Docker image** and run it straight from the panel. 🐳
+## License and attribution
 
-## 🚀 Installation
-
-### ⚡ Automatic — OVHcloud VPS or Dedicated Server (recommended)
-
-Game Panel can be installed **automatically, in one click**, when you deploy an OVHcloud **VPS** or **Dedicated Server**. See the [installation guide](https://docs.ovhcloud.com/en/guides/bare-metal-cloud/virtual-private-servers/game-panel-install-on-vps).
-
-### 🛠️ Manual installation
-
-**Prerequisites:**
-
-- a Linux machine running Debian 12/13 or Ubuntu 22.04 / 24.04 / 25.10 / 26.04;
-- a domain name pointing to the machine's public IP address;
-- shell access with administrative privileges.
-
-Don't have the infrastructure yet? 🌐 [Domain name](https://www.ovhcloud.com/en-ie/domains/) · 🖥️ [VPS](https://www.ovhcloud.com/en-ie/vps/) · 🗄️ [Dedicated server](https://www.ovhcloud.com/en-ie/bare-metal/)
-
-**Command to run:**
-
-```bash
-sudo apt install git
-git clone https://github.com/ovh/game-panel.git
-cd game-panel
-sudo bash ./deploy/install.sh
-```
-
-During installation, you'll be prompted for:
-
-- Domain name
-- Admin password
-- Admin username (optional, default: `admin`)
-- Let's Encrypt email
-
-Once installed, your panel is live at **`https://<your-domain>`** 🎉
-
-> 📡 OVHcloud Game Panel sends usage telemetry by default. You can disable it at install with `--telemetry-disabled`. See [docs/TELEMETRY.md](docs/TELEMETRY.md).
-
-## 🏗️ Architecture
-
-Under the hood, a **React + Vite** frontend talks to a **Node.js** backend (Express, WebSocket, SQLite) that orchestrates the full server lifecycle — files, backups, permissions, metrics, and container configuration — through the **Docker** engine.
-
-- `frontend/` — React and Vite user interface.
-- `backend/` — Node.js, Express, WebSocket, and SQLite backend.
-- `docker-images/` — OVHcloud game server images and operational images.
-- `deploy/` — self-hosted installation and update scripts.
-
-## 📚 Documentation & support
-
-- 📋 [Changelog](CHANGELOG.md)
-- 📡 [Telemetry](docs/TELEMETRY.md)
-- 💬 [Contact OVHcloud support](https://www.ovhcloud.com/en/contact/)
-- 🎮 [OVHcloud Discord](https://discord.gg/ovhcloud)
-
-## 📄 License
-
-Licensed under the **Apache License 2.0** — see [LICENSE](LICENSE).
+The upstream project is licensed under Apache License 2.0. See [LICENSE](LICENSE). Preserve upstream notices when redistributing. Zyro-specific additions are copyright Aniket Banerjee, 2026.
