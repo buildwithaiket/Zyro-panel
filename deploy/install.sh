@@ -354,7 +354,18 @@ print(hashlib.sha256((socket.gethostname() + mac).encode()).hexdigest())
 PY
     return
   fi
-  die "python3 is required to generate the Zyro license node identifier."
+  if command -v sha256sum >/dev/null 2>&1; then
+    local mac=""
+    local address_file=""
+    for address_file in /sys/class/net/*/address; do
+      [[ "$address_file" == */lo/address ]] && continue
+      mac="$(cat "$address_file" 2>/dev/null || true)"
+      [[ -n "$mac" && "$mac" != "00:00:00:00:00:00" ]] && break
+    done
+    printf "%s" "$(hostname)${mac}" | sha256sum | awk '{print $1}'
+    return
+  fi
+  die "Unable to generate the Zyro license node identifier (missing python3 and sha256sum)."
 }
 generate_uuid() {
   if command -v uuidgen >/dev/null 2>&1; then
