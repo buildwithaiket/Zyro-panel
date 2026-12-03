@@ -9,6 +9,9 @@ import { closeDatabase, initializeDatabase } from './database/init.js';
 import { ensureRootUserExists } from './database/bootstrap.js';
 import { authMiddleware, errorHandler } from './middleware/auth.js';
 import authRoutes from './routes/auth.js';
+import licenseRoutes from './routes/license.js';
+import licenseAdminRoutes from './routes/licenseAdmin.js';
+import { licenseGate } from './services/license.js';
 import userRoutes from './routes/users.js';
 import serverMembersRoutes from './routes/serverMembers.js';
 import serverRoutes from './routes/servers.js';
@@ -81,6 +84,14 @@ app.options('*', cors(corsOptions));
 // Body parsers
 app.use(express.json({ limit: API_BODY_LIMIT }));
 app.use(express.urlencoded({ extended: true, limit: API_BODY_LIMIT }));
+
+// License activation and private operator key management remain reachable while unlicensed.
+app.use('/api/license', licenseRoutes);
+app.use('/api/admin/licenses', licenseAdminRoutes);
+app.use('/api', (req, res, next) => {
+  if (req.path === '/health' || req.path === '/version' || req.path.startsWith('/license') || req.path.startsWith('/admin/licenses')) return next();
+  return licenseGate(req, res, next);
+});
 
 // /api/auth
 app.use('/api/auth', authRoutes);
