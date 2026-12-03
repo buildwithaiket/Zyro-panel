@@ -25,6 +25,7 @@ import { startServerMetricsPoller } from './pollers/serverMetricsPoller.js';
 import { startServerPlayersPoller } from './pollers/serverPlayersPoller.js';
 import { logError } from '../utils/logger.js';
 import { PERMISSIONS } from '../permissions.js';
+import { getLicenseStatus } from '../services/license.js';
 
 const WS_AUTH_TIMEOUT_MS = 3_000;
 const WS_ACCOUNT_VALIDATION_TTL_MS = 5_000;
@@ -169,6 +170,12 @@ async function routeMessage(
   ws: AuthenticatedWebSocket,
   message: WSMessage
 ): Promise<void> {
+  const license = await getLicenseStatus();
+  if (!license.valid) {
+    sendSafe(ws, { type: 'error', error: 'A valid Zyro Panel license is required.' });
+    ws.close(1008, 'License required');
+    return;
+  }
   // If not authenticated yet, only auth messages can authenticate
   if (!ws.userId) {
     if (!authenticateFromMessage(ws, message)) return;
