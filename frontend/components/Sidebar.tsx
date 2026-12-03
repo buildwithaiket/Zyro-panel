@@ -284,22 +284,7 @@ export function Sidebar({
       </div>
 
       <div className="border-t px-3 py-3 border-white/10">
-        <div className="flex justify-center">
-          <a
-            href="https://github.com/buildwithaiket/Zyro-panel"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Trustpilot - Zyro Panel"
-          >
-            <img
-              src="/trustpilot.png"
-              alt="Trustpilot"
-              className="h-5 w-auto object-contain opacity-90"
-              draggable={false}
-            />
-          </a>
-        </div>
-
+        <p className="text-center text-[10px] text-gray-500">© 2026 Zyro Panel</p>
         <div className="mt-2.5 flex flex-nowrap items-center justify-center gap-1.5 whitespace-nowrap text-[10px] text-gray-500">
           {currentUser?.isRoot ? (
             <button
