@@ -67,6 +67,7 @@ export function Login({ onLogin }: LoginProps) {
             alt="Zyro Panel"
             className="h-14 w-14 object-contain"
           />
+          <h1 className="text-xl font-semibold tracking-tight text-white">Zyro Panel</h1>
           <p className="text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>
             Your game servers. Your control.
           </p>
