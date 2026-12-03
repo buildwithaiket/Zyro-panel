@@ -205,12 +205,12 @@ export function Sidebar({
       className={`${widthClasses} border-r flex flex-col ${layoutClasses} overflow-y-auto ${isDark ? 'border-white/10 bg-[#111827]' : 'border-[#000b82] bg-[#000e9c]'}`}
     >
       <div className={`border-b px-4 py-3 ${isDark ? 'border-white/10' : 'border-white/40'}`}>
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center gap-2.5">
           <img
-            src="/OVHcloud_Game_Panel_Logo.png"
-            alt="OVHcloud Game Panel"
+            src="/zyro-logo.svg"
+            alt="Zyro Panel"
             draggable={false}
-            className="h-10 w-auto object-contain brightness-0 invert cursor-pointer select-none"
+            className="h-9 w-9 cursor-pointer select-none"
             onClick={() => {
               const next = logoClickCount + 1;
               if (next >= 5) {
@@ -221,6 +221,10 @@ export function Sidebar({
               }
             }}
           />
+          <div className="min-w-0">
+            <div className="text-sm font-bold tracking-wide text-white">Zyro Panel</div>
+            <span className="rounded bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-semibold tracking-[.16em] text-violet-300">PRO</span>
+          </div>
         </div>
       </div>
 
@@ -277,13 +281,13 @@ export function Sidebar({
           <h3 className="mb-4 text-xs font-medium text-gray-400">Follow Us</h3>
 
           <div className="flex items-center justify-center gap-4">
-            <a href="https://www.reddit.com/r/OVHcloud/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center" aria-label="Reddit">
+            <a href="https://github.com/buildwithaiket/Zyro-panel" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center" aria-label="Reddit">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
                 <path fill="#FF4500" d="M17.484 6.497c-1.182 0-2.171-.821-2.433-1.924a2.93 2.93 0 0 0-2.539 2.925v.009a8.6 8.6 0 0 1 5.856 1.702 2.8 2.8 0 0 1 2.133-.727 3.505 3.505 0 0 1 1.444 6.018C21.833 18.57 17.397 21.5 11.953 21.5c-5.444 0-9.868-2.92-9.985-6.977A3.506 3.506 0 0 1 3.428 8.48c.807 0 1.55.274 2.148.736a8.633 8.633 0 0 1 5.8-1.705v-.014a3.005 3.005 0 0 1 3.602-2.975A2.494 2.494 0 1 1 17.484 6.497ZM6.63 12.488c-1.03 0-1.917 1.024-1.979 2.357-.062 1.333.84 1.875 1.872 1.875 1.03 0 1.8-.484 1.86-1.817.062-1.333-.726-2.414-1.753-2.414Zm10.646 2.357c-.061-1.333-.948-2.357-1.979-2.357s-1.813 1.08-1.752 2.414c.061 1.333.834 1.817 1.864 1.817 1.03 0 1.933-.542 1.868-1.875Zm-5.342 2.59c-1.278 0-2.5.064-3.633.178-.193.02-.316.22-.24.399.634 1.51 2.12 2.567 3.866 2.567s3.232-1.056 3.87-2.567c.074-.18-.05-.38-.244-.4-1.132-.113-2.354-.177-3.62-.177Z" />
               </svg>
             </a>
 
-            <a href="https://x.com/OVHcloud_FR" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center" aria-label="X (Twitter)">
+            <a href="https://github.com/buildwithaiket/Zyro-panel" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center" aria-label="X (Twitter)">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227" className="h-5 w-5" aria-hidden="true">
                 <path fill="#FFFFFF" d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
               </svg>
@@ -313,10 +317,10 @@ export function Sidebar({
       <div className="border-t px-3 py-3 border-white/10">
         <div className="flex justify-center">
           <a
-            href="https://fr.trustpilot.com/review/ovhcloud.com"
+            href="https://github.com/buildwithaiket/Zyro-panel"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Trustpilot - OVHcloud"
+            aria-label="Trustpilot - Zyro Panel"
           >
             <img
               src="/trustpilot.png"
@@ -335,13 +339,13 @@ export function Sidebar({
               className="relative rounded-sm px-1 text-[10px] transition-colors text-gray-500 hover:text-gray-300"
               title={updateInfo?.updateAvailable ? `Update available: v${updateInfo.latestVersion}` : 'Panel update'}
             >
-              Game Panel v{appVersion}
+              Zyro Panel v{appVersion}
               {updateInfo?.updateAvailable && (
                 <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-orange-400 ring-2 ring-[#000e9c] dark:ring-[#111827]" />
               )}
             </button>
           ) : (
-            <span>Game Panel v{appVersion}</span>
+            <span>Zyro Panel v{appVersion}</span>
           )}
           <button
             type="button"
@@ -398,12 +402,10 @@ export function Sidebar({
                   <div className="grid gap-6 md:grid-cols-2">
                     <div className="space-y-3">
                       <LegalSubheading>Service editor</LegalSubheading>
-                      <p>The &quot;OVHcloud Game Panel&quot; is edited by:</p>
+                      <p>Zyro Panel is published and maintained by its independent operator.</p>
                       <div className="space-y-1">
-                        <p className="font-semibold text-white">OVHcloud SAS</p>
-                        <p>SAS with a capital of EUR50 million</p>
-                        <p>RCS Lille Metropole 424 761 419 00045</p>
-                        <p>APE code 2620Z</p>
+                        <p className="font-semibold text-white">Zyro Panel</p>
+                        <p>Support: contact_aniket.banerjee@gmail.com</p>
                         <p>VAT NO: FR 22 424 761 419</p>
                         <p>Head office: 2 rue Kellermann - 59100 Roubaix - France</p>
                       </div>
@@ -421,7 +423,7 @@ export function Sidebar({
                   </div>
 
                   <LegalSubheading>Technologies used</LegalSubheading>
-                  <p>The Game Panel uses open-source software, including:</p>
+                  <p>The Zyro Panel uses open-source software, including:</p>
                   <LegalList
                     items={['LinuxGSM for the installation and automated management of Linux game servers.']}
                   />
@@ -431,8 +433,7 @@ export function Sidebar({
                 <LegalSection number="2" title="General Terms and Conditions of Use (GTC)">
                   <LegalSubheading>Subject</LegalSubheading>
                   <p>
-                    These General Terms and Conditions of Use govern access to and use of the OVHcloud
-                    Game Panel service, an interface for managing, administering and deploying game
+                    These General Terms and Conditions of Use govern access to and use of the Zyro Panel service, an interface for managing, administering and deploying game
                     servers.
                   </p>
                   <p>Any use of the service implies full acceptance of these conditions.</p>
@@ -461,7 +462,7 @@ export function Sidebar({
                 <LegalSection number="4" title="User responsibility">
                   <p>
                     The user is fully responsible for the services, content and activities they deploy
-                    via the Game Panel.
+                    via the Zyro Panel.
                   </p>
                   <p>This includes:</p>
                   <LegalList
@@ -483,7 +484,7 @@ export function Sidebar({
                 </LegalSection>
 
                 <LegalSection number="5" title="Prohibitions">
-                  <p>It is strictly forbidden to use the Game Panel to:</p>
+                  <p>It is strictly forbidden to use the Zyro Panel to:</p>
                   <LegalList
                     items={[
                       'Host or distribute illegal content',
@@ -507,7 +508,7 @@ export function Sidebar({
                 </LegalSection>
 
                 <LegalSection number="6" title="Responsibility for game servers">
-                  <p>The Game Panel only provides a technical management tool.</p>
+                  <p>The Zyro Panel only provides a technical management tool.</p>
                   <p>The publisher does not intervene in:</p>
                   <LegalList
                     items={[
@@ -535,7 +536,7 @@ export function Sidebar({
                       'data loss',
                       'incorrect server configuration',
                       'accidental deletion of files',
-                      'improper use of the Game Panel (especially via the terminal)',
+                      'improper use of the Zyro Panel (especially via the terminal)',
                       'interruption of gaming services',
                       'misuse by third parties',
                       "IT attacks targeting users' servers.",
@@ -545,7 +546,7 @@ export function Sidebar({
                 </LegalSection>
 
                 <LegalSection number="8" title="Service availability">
-                  <p>The publisher is working hard to ensure that the Game Panel is available.</p>
+                  <p>The publisher is working hard to ensure that the Zyro Panel is available.</p>
                   <p>However, the service may be interrupted for:</p>
                   <LegalList
                     items={['maintenance', 'updates', 'technical incidents', 'infrastructure constraints', 'force majeure.']}
@@ -567,7 +568,7 @@ export function Sidebar({
                 </LegalSection>
 
                 <LegalSection number="10" title="Intellectual property">
-                  <p>All Game Panel elements including:</p>
+                  <p>All Zyro Panel elements including:</p>
                   <LegalList items={['source code', 'graphical user interface', 'design', 'documentation']} />
                   <p>are protected by intellectual property laws.</p>
                   <p>Unauthorized reproduction or modification is prohibited.</p>
@@ -576,7 +577,7 @@ export function Sidebar({
 
                 <LegalSection number="11" title="Privacy Policy (GDPR)">
                   <LegalSubheading>Collected data</LegalSubheading>
-                  <p>The Game Panel can collect the following data:</p>
+                  <p>The Zyro Panel can collect the following data:</p>
                   <LegalList
                     items={[
                       'IP address',
@@ -592,7 +593,7 @@ export function Sidebar({
                   <p>The data is used to:</p>
                   <LegalList
                     items={[
-                      'allow access to the Game Panel',
+                      'allow access to the Zyro Panel',
                       'secure the platform',
                       'manage servers',
                       'Prevent abuse and intrusion',
@@ -630,7 +631,7 @@ export function Sidebar({
 
                 <LegalSection number="12" title="Cookies">
                   <p>
-                    The Game Panel may use technical cookies necessary for the platform to work, in
+                    The Zyro Panel may use technical cookies necessary for the platform to work, in
                     particular to:
                   </p>
                   <LegalList items={['authentication', 'Session management', 'security.']} />
@@ -639,12 +640,12 @@ export function Sidebar({
 
                 <LegalSection number="13" title="Modification of the conditions">
                   <p>The publisher reserves the right to modify these conditions at any time.</p>
-                  <p>The applicable version is the one published in the Game Panel.</p>
+                  <p>The applicable version is the one published in the Zyro Panel.</p>
                 </LegalSection>
 
                 <LegalSection number="15" title="Network protection and abuse (DDoS, attacks)">
                   <p>
-                    The user agrees not to use the resources provided via the Game Panel to carry out
+                    The user agrees not to use the resources provided via the Zyro Panel to carry out
                     or facilitate computer attacks, including:
                   </p>
                   <LegalList
@@ -657,7 +658,7 @@ export function Sidebar({
                   />
                   <p>
                     In the event of an attack originating from or targeting a server managed via the
-                    Game Panel, the publisher reserves the right to:
+                    Zyro Panel, the publisher reserves the right to:
                   </p>
                   <LegalList
                     items={[
@@ -672,14 +673,13 @@ export function Sidebar({
                     and third-party networks.
                   </p>
                   <p>
-                    The user acknowledges that the hosting infrastructure operated mainly via OVHcloud
-                    may apply their own security policies and network restrictions.
+                    The user acknowledges that their hosting provider may apply its own security policies and network restrictions.
                   </p>
                 </LegalSection>
 
                 <LegalSection number="16" title="3rd party mods, plugins and content">
                   <p>
-                    The Game Panel allows users to install or use third-party mods, plugins,
+                    The Zyro Panel allows users to install or use third-party mods, plugins,
                     extensions or content for game servers.
                   </p>
                   <p>The user acknowledges that:</p>
@@ -705,7 +705,7 @@ export function Sidebar({
 
                 <LegalSection number="17" title="Game licensing and publisher compliance">
                   <p>
-                    The Game Panel enables the installation and management of video game servers,
+                    The Zyro Panel enables the installation and management of video game servers,
                     especially via LinuxGSM.
                   </p>
                   <p>
@@ -719,7 +719,7 @@ export function Sidebar({
                       'rules related to public or commercial servers.',
                     ]}
                   />
-                  <p>The publisher of the Game Panel:</p>
+                  <p>The publisher of the Zyro Panel:</p>
                   <LegalList
                     items={[
                       'provides no game licenses',
@@ -739,8 +739,8 @@ export function Sidebar({
 
                   <LegalSubheading>Contact</LegalSubheading>
                   <p>
-                    If you have any questions regarding the service: contact OVHcloud customer support
-                    via the OVHcloud Control Panel, or by calling 1007
+                    If you have any questions regarding the service: contact Zyro Panel customer support
+                    by emailing contact_aniket.banerjee@gmail.com
                   </p>
                 </LegalSection>
               </div>
@@ -771,12 +771,12 @@ export function Sidebar({
             <div className="flex flex-col items-center gap-4 text-center">
               <div>
                 <AppModalDescription className="text-xl font-bold text-gray-900 dark:text-white">
-                  Meet the team behind the OVHcloud Game Panel!
+                  Meet the team behind the Zyro Panel!
                 </AppModalDescription>
               </div>
               <img
-                src="/GPteam.png"
-                alt="OVHcloud Game Panel team"
+                src="/zyro-logo.svg"
+                alt="Zyro Panel"
                 draggable={false}
                 className="w-full rounded-lg object-contain select-none"
               />
