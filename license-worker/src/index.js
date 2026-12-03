@@ -69,8 +69,14 @@ export default {
         return json({ success: true });
       }
       if (url.pathname === "/admin/list-keys") {
-        const listed = await env.LICENSES.list({ limit: 1000 });
-        const records = await Promise.all(listed.keys.map(async item => env.LICENSES.get(item.name, "json")));
+        const names = [];
+        let cursor;
+        do {
+          const page = await env.LICENSES.list({ limit: 1000, ...(cursor ? { cursor } : {}) });
+          names.push(...page.keys.map(item => item.name));
+          cursor = page.list_complete ? undefined : page.cursor;
+        } while (cursor);
+        const records = await Promise.all(names.map(async name => env.LICENSES.get(name, "json")));
         return json({ keys: records.filter(Boolean).sort((a,b) => String(b.created).localeCompare(String(a.created))) });
       }
     }
