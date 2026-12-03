@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Login } from './components/Login';
+import { LicenseGate } from './components/LicenseGate';
+import { LicenseKeysPage } from './components/LicenseKeysPage';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { type GameServer, type ServerPlayers } from './types/gameServer';
 import { apiClient } from './utils/api';
@@ -755,9 +757,10 @@ function AppContent() {
 }
 
 export function App() {
+  const isLicenseAdmin = typeof window !== 'undefined' && window.location.pathname === '/admin/keys';
   return (
     <ThemeProvider>
-      <AppContent />
+      {isLicenseAdmin ? <LicenseKeysPage /> : <LicenseGate><AppContent /></LicenseGate>}
     </ThemeProvider>
   );
 }
