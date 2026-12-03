@@ -1,0 +1,4 @@
+import { ArrowLeft, Compass } from 'lucide-react';
+export function NotFoundPage() {
+  return <main className="grid min-h-screen place-items-center bg-[#080711] px-5 text-center text-white"><div className="max-w-md"><img src="/zyro-logo.svg" alt="Zyro Panel" className="mx-auto mb-6 h-12 w-12"/><p className="text-xs font-semibold uppercase tracking-[.3em] text-violet-300">404 · Not found</p><h1 className="mt-3 text-5xl font-semibold">Lost in the void?</h1><p className="mt-4 text-sm leading-6 text-slate-400">That Zyro Panel page does not exist, or the address has changed.</p><a href="/" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold hover:bg-violet-500"><ArrowLeft className="h-4 w-4"/>Back to panel</a><Compass className="mx-auto mt-10 h-5 w-5 text-slate-700"/></div></main>;
+}
