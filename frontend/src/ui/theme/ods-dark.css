@@ -1,13 +1,13 @@
 @layer base {
   :root {
-    --gp-primary-100: var(--color-cyan-400);
-    --gp-primary-200: var(--color-cyan-400);
-    --gp-primary-300: var(--color-cyan-400);
+    --gp-primary-100: #c4b5fd;
+    --gp-primary-200: #a78bfa;
+    --gp-primary-300: #a78bfa;
     --gp-tab-active-text: #031126;
-    --gp-primary-400: #157eea;
-    --gp-primary-500: #0050d7;
-    --gp-primary-600: #002dbe;
-    --gp-primary-700: #000e9c;
+    --gp-primary-400: #9b7af7;
+    --gp-primary-500: #8B5CF6;
+    --gp-primary-600: #7C3AED;
+    --gp-primary-700: #6D28D9;
     --gp-ods-accent-primary: var(--gp-primary-500);
     --gp-ods-accent-secondary: var(--gp-primary-400);
   }
@@ -31,8 +31,8 @@
     --ods-theme-input-border-color-checked: var(--gp-ods-accent-primary);
     --ods-theme-input-border-color-checked-hover: var(--gp-ods-accent-secondary);
     --ods-theme-input-option-background-color-hover: #1e293b;
-    --ods-theme-input-option-background-color-selected: color-mix(in srgb, var(--color-cyan-400) 16%, transparent);
-    --ods-theme-input-option-background-color-selected-hover: color-mix(in srgb, var(--color-cyan-400) 24%, transparent);
+    --ods-theme-input-option-background-color-selected: color-mix(in srgb, #8B5CF6 16%, transparent);
+    --ods-theme-input-option-background-color-selected-hover: color-mix(in srgb, #8B5CF6 24%, transparent);
     --ods-theme-input-placeholder-text-color: #94a3b8;
     --ods-theme-input-text-color: #e6edf7;
     --ods-theme-input-text-color-checked: #0f172a;
@@ -97,7 +97,7 @@
   }
 
   .gp-app-table[data-ods='table'] tr:hover {
-    background: rgba(21, 126, 234, 0.08);
+    background: rgba(139, 92, 246, 0.08);
   }
 
   .gp-game-servers-table[data-ods='table'] tr.gp-add-server-row:hover {
