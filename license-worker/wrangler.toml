@@ -1,10 +1,10 @@
 name = "zyro-panel-license"
 main = "src/index.js"
-compatibility_date = "2026-11-01"
+compatibility_date = "2026-12-04"
 
 [[kv_namespaces]]
 binding = "LICENSES"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "dcb4eb3ba9eb49d9a7df628b9929214b"
 
 # Set the secret separately:
 # npx wrangler secret put ADMIN_SECRET
