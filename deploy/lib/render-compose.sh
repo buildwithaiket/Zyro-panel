@@ -65,6 +65,10 @@ ensure_env_defaults() {
   env_file_append_if_missing "$ENV_FILE" 'GAMEPANEL_APP_ROOT' "$APP_ROOT"
   env_file_append_if_missing "$ENV_FILE" 'GAMEPANEL_REPOSITORY_URL' \
     "${GP_UPDATE_REPO_URL:-https://github.com/ovh/game-panel.git}"
+  env_file_append_if_missing "$ENV_FILE" 'LICENSE_KEY' ""
+  env_file_append_if_missing "$ENV_FILE" 'WORKER_URL' "${GP_WORKER_URL:-https://zyro-panel-license.aniketbanerjee12233.workers.dev}"
+  env_file_append_if_missing "$ENV_FILE" 'ADMIN_SECRET' ""
+  env_file_append_if_missing "$ENV_FILE" 'LICENSE_NODE_ID' ""
 }
 
 ensure_games_network() {
