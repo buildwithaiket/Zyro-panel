@@ -67,6 +67,9 @@ ensure_env_defaults() {
     "${GP_UPDATE_REPO_URL:-https://github.com/ovh/game-panel.git}"
   env_file_append_if_missing "$ENV_FILE" 'LICENSE_KEY' ""
   env_file_append_if_missing "$ENV_FILE" 'WORKER_URL' "${GP_WORKER_URL:-https://zyro-panel-license.aniketbanerjee12233.workers.dev}"
+  if [[ -z "$(env_file_read_value "$ENV_FILE" 'WORKER_URL')" ]]; then
+    sed -i "s|^WORKER_URL=.*|WORKER_URL=\\"${GP_WORKER_URL:-https://zyro-panel-license.aniketbanerjee12233.workers.dev}\\"|" "$ENV_FILE"
+  fi
   env_file_append_if_missing "$ENV_FILE" 'ADMIN_SECRET' ""
   env_file_append_if_missing "$ENV_FILE" 'LICENSE_NODE_ID' ""
 }
