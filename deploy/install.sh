@@ -306,6 +306,10 @@ parse_args() {
         GP_DB_API_BASE_URL="${2:-}"
         shift 2
         ;;
+      --worker-url)
+        GP_WORKER_URL="${2:-}"
+        shift 2
+        ;;
       --telemetry-enabled)
         GP_TELEMETRY_ENABLED="1"
         shift
@@ -546,7 +550,7 @@ TELEMETRY_API_BASE_URL=$(escape_env_value "$DB_API_BASE_URL")
 VITE_DB_API_BASE_URL=$(escape_env_value "$DB_API_BASE_URL")
 COMPOSE_PROJECT_NAME=$(escape_env_value "$COMPOSE_PROJECT_NAME")
 LICENSE_KEY=
-WORKER_URL=
+WORKER_URL=$(escape_env_value "${GP_WORKER_URL:-https://zyro-panel-license.aniketbanerjee12233.workers.dev}")
 ADMIN_SECRET=
 LICENSE_NODE_ID=$(escape_env_value "$LICENSE_NODE_ID")
 EOF
