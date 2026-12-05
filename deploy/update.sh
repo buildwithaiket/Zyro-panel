@@ -108,7 +108,7 @@ main() {
   run_deploy_migrations
 
   log "Building the local Zyro updater image..."
-  build_updater_image_best_effort "$APP_SOURCE_DIR" "$(read_app_version "$APP_SOURCE_DIR")"
+  build_updater_image_best_effort "$SOURCE_ROOT" "$(read_app_version "$SOURCE_ROOT")"
 
   log "Rebuilding and starting updated GamePanel stack..."
   compose_cmd build --pull
