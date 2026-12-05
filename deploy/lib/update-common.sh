@@ -58,17 +58,16 @@ read_env_raw_value() {
   printf '%s' "$raw"
 }
 
-pull_updater_image_best_effort() {
-  local image="$1"
+build_updater_image_best_effort() {
+  local source_root="$1"
+  local version="$2"
+  local image="zyro-panel/gamepanel-updater:$version"
 
-  if [[ -z "$image" ]]; then
-    return
-  fi
-
-  if docker pull "$image"; then
-    log "Updater image is available: $image"
+  if docker build --pull -f "$source_root/docker-images/gamepanel/updater/Dockerfile" -t "$image" "$source_root"; then
+    log "Built local Zyro updater image: $image"
   else
-    warn "Unable to pull updater image now: $image"
+    warn "Unable to build the Zyro updater image: $image"
+    return 1
   fi
 }
 
@@ -98,22 +97,6 @@ assert_app_versions_match() {
   [[ -n "$frontend_version" ]] || die "Unable to read frontend version from $source_root/frontend/package.json"
   [[ "$backend_version" == "$frontend_version" ]] || \
     die "Version mismatch: backend=$backend_version, frontend=$frontend_version (they must be identical)."
-}
-
-prepare_repo_checkout() {
-  local repo_url="$1"
-  local tag="$2"
-
-  mkdir -p "$REPO_DIR"
-  if [[ ! -d "$REPO_DIR/.git" ]]; then
-    rm -rf "$REPO_DIR"
-    git clone --no-checkout "$repo_url" "$REPO_DIR"
-  else
-    git -C "$REPO_DIR" remote set-url origin "$repo_url"
-  fi
-
-  git -C "$REPO_DIR" fetch --tags --prune origin
-  git -C "$REPO_DIR" checkout --force "$tag"
 }
 
 create_backup_unit() {
