@@ -1,12 +1,10 @@
 import { panelUpdateJobRepository } from '../database/index.js';
 import { getAppVersion } from '../utils/appInfo.js';
 import { docker } from '../utils/docker/client.js';
-import { pullImageByName } from '../utils/docker/containers.js';
 import { getConfig } from '../config.js';
 import { logError } from '../utils/logger.js';
 import { toIsoTimestamp, toIsoTimestampOrNull } from '../utils/time.js';
 
-const GITHUB_RELEASES_URL = 'https://api.github.com/repos/ovh/game-panel/releases?per_page=100';
 const RELEASES_CACHE_TTL_MS = 10 * 60 * 1000;
 const VERSION_RE = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/;
 
@@ -127,15 +125,21 @@ async function fetchReleaseNotes(): Promise<PanelReleaseNotes[]> {
     return releasesCache.releases;
   }
 
-  const response = await fetch(GITHUB_RELEASES_URL, {
+  const config = getConfig();
+  if (!config.distributionInstallationId || !config.distributionInstallationToken) {
+    throw Object.assign(new Error('This installation is not connected to the Zyro distribution service'), { statusCode: 503 });
+  }
+  const releasesUrl = new URL('/v1/releases', config.distributionApiUrl);
+  releasesUrl.searchParams.set('installationId', config.distributionInstallationId);
+  const response = await fetch(releasesUrl, {
     headers: {
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'GamePanel-Updater',
+      Authorization: `Bearer ${config.distributionInstallationToken}`,
+      Accept: 'application/json',
     },
   });
 
   if (!response.ok) {
-    throw Object.assign(new Error(`Unable to fetch GitHub releases (${response.status})`), { statusCode: 502 });
+    throw Object.assign(new Error(`Unable to fetch Zyro releases (${response.status})`), { statusCode: 502 });
   }
 
   const body = await response.json();
@@ -295,7 +299,11 @@ export async function startPanelUpdate(input: {
 
   try {
     const config = getConfig();
-    await pullImageByName(config.updaterImage);
+    try {
+      await docker.getImage(config.updaterImage).inspect();
+    } catch {
+      throw Object.assign(new Error(`Local Zyro updater image is missing: ${config.updaterImage}`), { statusCode: 503 });
+    }
 
     const container = await docker.createContainer({
       Image: config.updaterImage,
@@ -305,7 +313,9 @@ export async function startPanelUpdate(input: {
         `GP_UPDATE_VERSION=${targetVersion}`,
         `GP_UPDATE_FROM_VERSION=${currentVersion}`,
         `GP_UPDATE_TAG=${targetTag}`,
-        `GP_UPDATE_REPO_URL=${config.repositoryUrl}`,
+        `GP_DISTRIBUTION_API_URL=${config.distributionApiUrl}`,
+        `GP_INSTALLATION_ID=${config.distributionInstallationId ?? ''}`,
+        `GP_INSTALLATION_TOKEN=${config.distributionInstallationToken ?? ''}`,
         `GP_APP_ROOT=${config.gamepanelAppRoot}`,
         `GP_COMPOSE_PROJECT_NAME=${config.composeProjectName}`,
         `GP_UPDATER_IMAGE=${config.updaterImage}`,
