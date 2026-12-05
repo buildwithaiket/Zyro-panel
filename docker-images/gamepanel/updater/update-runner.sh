@@ -137,9 +137,9 @@ sync_project_sources
 
 update_job "running" "building_updater" "Building the next Zyro updater image"
 docker build --pull \
-  -f "$APP_SOURCE_DIR/docker-images/gamepanel/updater/Dockerfile" \
+  -f "$SOURCE_ROOT/docker-images/gamepanel/updater/Dockerfile" \
   -t "zyro-panel/gamepanel-updater:$GP_UPDATE_VERSION" \
-  "$APP_SOURCE_DIR"
+  "$SOURCE_ROOT"
 
 render_compose_if_available
 
