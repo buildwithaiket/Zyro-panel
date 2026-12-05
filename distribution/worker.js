@@ -141,7 +141,7 @@ async function handle(request, env) {
   }
 
   if (url.pathname === "/v1/download" && request.method === "GET") {
-    const auth = await authorizeFromQuery(url, env);
+    const auth = await authorizeRequest(request, env);
     if (!auth) return json({ error: "Installation is not authorised" }, 403);
     const tag = url.searchParams.get("tag");
     const releasePath = tag
