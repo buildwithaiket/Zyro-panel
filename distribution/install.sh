@@ -31,8 +31,9 @@ INSTALLATION_ID="$(tr -d '\r\n' < "$ID_FILE")"
 if [[ -s "$TOKEN_FILE" ]]; then
   INSTALLATION_TOKEN="$(tr -d '\r\n' < "$TOKEN_FILE")"
   printf '[ZYRO] Checking this server installation...\n'
-  if ! curl -fsS "$API_BASE/v1/authorize?installationId=$INSTALLATION_ID" \
-      -H "Authorization: Bearer $INSTALLATION_TOKEN" >/dev/null; then
+  if ! curl -fsS -X POST "$API_BASE/v1/authorize" \
+      -H "content-type: application/json" \
+      --data-binary "$(python3 -c 'import json,sys; print(json.dumps({"token":sys.argv[1],"installationId":sys.argv[2]}))' "$INSTALLATION_TOKEN" "$INSTALLATION_ID")" >/dev/null; then
     fail "Saved installation authorisation was rejected. Contact Zyro support for a licence reset."
   fi
 else
