@@ -110,7 +110,7 @@ async function handle(request, env) {
     const release = await response.json();
     const asset = (release.assets || []).find(item => item.name === BUNDLE_ASSET);
     if (!asset) return json({ error: "The latest release does not contain the Zyro installer bundle" }, 404);
-    return json({ version: release.tag_name, name: release.name, publishedAt: release.published_at, asset: { name: asset.name, size: asset.size, url: "/v1/download?token=" + encodeURIComponent(url.searchParams.get("token")) } });
+    return json({ version: release.tag_name, name: release.name, publishedAt: release.published_at, asset: { name: asset.name, size: asset.size, url: "/v1/download?token=" + encodeURIComponent(url.searchParams.get("token")) + "&installationId=" + encodeURIComponent(url.searchParams.get("installationId")) } });
   }
 
   if (url.pathname === "/v1/download" && request.method === "GET") {
