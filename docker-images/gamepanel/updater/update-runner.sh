@@ -83,7 +83,9 @@ GP_UPDATE_JOB_ID="${GP_UPDATE_JOB_ID:?Missing GP_UPDATE_JOB_ID}"
 GP_UPDATE_VERSION="${GP_UPDATE_VERSION:?Missing GP_UPDATE_VERSION}"
 GP_UPDATE_FROM_VERSION="${GP_UPDATE_FROM_VERSION:?Missing GP_UPDATE_FROM_VERSION}"
 GP_UPDATE_TAG="${GP_UPDATE_TAG:?Missing GP_UPDATE_TAG}"
-GP_UPDATE_REPO_URL="${GP_UPDATE_REPO_URL:?Missing GP_UPDATE_REPO_URL}"
+GP_DISTRIBUTION_API_URL="${GP_DISTRIBUTION_API_URL:?Missing GP_DISTRIBUTION_API_URL}"
+GP_INSTALLATION_ID="${GP_INSTALLATION_ID:?Missing GP_INSTALLATION_ID}"
+GP_INSTALLATION_TOKEN="${GP_INSTALLATION_TOKEN:?Missing GP_INSTALLATION_TOKEN}"
 
 APP_ROOT="${GP_APP_ROOT:-/opt/gamepanel}"
 COMPOSE_PROJECT_NAME="${GP_COMPOSE_PROJECT_NAME:-gamepanel}"
@@ -107,8 +109,23 @@ exec > >(tee -a "$LOG_FILE") 2>&1
 
 update_job "running" "fetching_sources" "Fetching Game Panel sources"
 
-prepare_repo_checkout "$GP_UPDATE_REPO_URL" "$GP_UPDATE_TAG"
-assert_app_versions_match "$REPO_DIR"
+prepare_distribution_checkout() {
+  local tag="$1"
+  local archive="$APP_ROOT/updater/zyro-panel-bundle.tar.gz"
+  mkdir -p "$APP_ROOT/updater"
+  rm -rf "$REPO_DIR"
+  mkdir -p "$REPO_DIR"
+  curl -fLsS --retry 3 --connect-timeout 20 \
+    -H "Authorization: Bearer $GP_INSTALLATION_TOKEN" \
+    "$GP_DISTRIBUTION_API_URL/v1/download?installationId=$GP_INSTALLATION_ID&tag=$tag&asset=zyro-panel-bundle.tar.gz" \
+    -o "$archive"
+  tar -xzf "$archive" -C "$REPO_DIR"
+  rm -f "$archive"
+  [[ -d "$REPO_DIR/zyro-panel" ]] || die "Release archive is missing the zyro-panel source directory."
+}
+prepare_distribution_checkout "$GP_UPDATE_TAG"
+SOURCE_ROOT="$REPO_DIR/zyro-panel"
+assert_app_versions_match "$SOURCE_ROOT"
 
 update_job "running" "backing_up_data" "Creating update backup"
 backup_path="$(create_backup_unit "$GP_UPDATE_FROM_VERSION" "$GP_UPDATE_VERSION")"
@@ -117,6 +134,12 @@ prune_backups
 update_job "running" "syncing_sources" "Syncing updated source files" "" "$backup_path"
 SOURCE_ROOT="$REPO_DIR"
 sync_project_sources
+
+update_job "running" "building_updater" "Building the next Zyro updater image"
+docker build --pull \
+  -f "$APP_SOURCE_DIR/docker-images/gamepanel/updater/Dockerfile" \
+  -t "zyro-panel/gamepanel-updater:$GP_UPDATE_VERSION" \
+  "$APP_SOURCE_DIR"
 
 render_compose_if_available
 
