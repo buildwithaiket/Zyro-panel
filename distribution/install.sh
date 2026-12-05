@@ -13,7 +13,11 @@ trap cleanup EXIT
 
 [[ "$EUID" -eq 0 ]] || fail "Run this installer as root: sudo bash"
 command -v curl >/dev/null 2>&1 || fail "curl is required."
-command -v python3 >/dev/null 2>&1 || fail "python3 is required. Install it, then rerun this command."
+if ! command -v python3 >/dev/null 2>&1; then
+  command -v apt-get >/dev/null 2>&1 || fail "python3 is required; install it before running this installer."
+  apt-get update -y
+  apt-get install -y python3
+fi
 
 mkdir -p "$CONFIG_DIR"
 chmod 700 "$CONFIG_DIR"
