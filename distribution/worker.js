@@ -42,7 +42,7 @@ async function handle(request, env) {
     const response = await github("/repos/" + REPO + "/contents/distribution/install.sh?ref=main", env);
     if (!response.ok) return json({ error: "Unable to load the installer bootstrap" }, 502);
     const file = await response.json();
-    const binary = atob(String(file.content || "").replace(/\\s/g, ""));
+    const binary = atob(String(file.content || "").replace(/\s/g, ""));
     const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
     return new Response(new TextDecoder().decode(bytes), { headers: { "content-type": "text/x-shellscript; charset=utf-8", "cache-control": "no-store" } });
   }
