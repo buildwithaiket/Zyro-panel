@@ -80,6 +80,9 @@ SOURCE_DIR="$TMP_DIR/unpacked/zyro-panel"
 [[ -f "$SOURCE_DIR/deploy/install.sh" ]] || fail "The release archive is missing deploy/install.sh."
 
 printf '[ZYRO] Starting the Zyro Panel installer...\n'
+export GP_ZYRO_DISTRIBUTION_API_URL="$API_BASE"
+export GP_ZYRO_INSTALLATION_ID="$INSTALLATION_ID"
+export GP_ZYRO_INSTALLATION_TOKEN="$INSTALLATION_TOKEN"
 cd "$SOURCE_DIR"
 bash deploy/install.sh "$@"
 printf '\n[ZYRO] Installation process finished.\n'
