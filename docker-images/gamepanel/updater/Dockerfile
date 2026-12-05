@@ -24,7 +24,6 @@ RUN apk upgrade --no-cache \
     ca-certificates \
     curl \
     docker-cli \
-    git \
     sqlite \
     tar
 
