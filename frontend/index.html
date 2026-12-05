@@ -2,17 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/ovh_icon.png" />
+    <link rel="icon" type="image/png" href="/zyro-icon.svg" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>OVHcloud Game Panel</title>
+    <title>Zyro Panel</title>
     <script>
       // Prevent flash of wrong theme — runs before any CSS/JS
       (function () {
         var t = localStorage.getItem('theme');
-        if (t === 'dark') document.documentElement.classList.add('dark');
+        if (t !== 'light') document.documentElement.classList.add('dark');
       })();
     </script>
   </head>

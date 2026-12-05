@@ -42,13 +42,13 @@
   --card-foreground: #1a1d29;
   --popover: #ffffff;
   --popover-foreground: #1a1d29;
-  --primary: #000e9c;
+  --primary: #8b5cf6;
   --primary-foreground: #ffffff;
   --secondary: #e0e7ff;
-  --secondary-foreground: #000e9c;
+  --secondary-foreground: #8b5cf6;
   --muted: #f0f4f8;
   --muted-foreground: #4a5568;
-  --accent: #000e9c;
+  --accent: #8b5cf6;
   --accent-foreground: #ffffff;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
@@ -58,21 +58,21 @@
   --switch-background: #cbd5e0;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #000e9c;
-  --chart-1: #000e9c;
+  --ring: #8b5cf6;
+  --chart-1: #8b5cf6;
   --chart-2: #00b8d4;
   --chart-3: #22c55e;
   --chart-4: #f59e0b;
   --chart-5: #8b5cf6;
   --radius: 0.625rem;
-  --sidebar: #000e9c;
+  --sidebar: #8b5cf6;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #ffffff;
-  --sidebar-primary-foreground: #000e9c;
-  --sidebar-accent: #000b82;
+  --sidebar-primary-foreground: #8b5cf6;
+  --sidebar-accent: #6d28d9;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #000b82;
-  --sidebar-ring: #000e9c;
+  --sidebar-border: #6d28d9;
+  --sidebar-ring: #8b5cf6;
 
   /* Light-mode text tokens (dark text for light surfaces) */
   --gp-text-white: #0f172a;
@@ -541,10 +541,10 @@ html {
 
 html:not(.dark) {
   --gp-global-gradient: linear-gradient(160deg, #eef3fb 0%, #e6edf8 50%, #dce6f5 100%);
-  --color-cyan-400: #000e9c;
-  /* Override ODS accent to use the correct OVHcloud blue */
-  --gp-ods-accent-primary: #000e9c;
-  --gp-ods-accent-secondary: #002dbe;
+  --color-cyan-400: #8b5cf6;
+  /* Zyro Panel violet brand accent */
+  --gp-ods-accent-primary: #8b5cf6;
+  --gp-ods-accent-secondary: #7c3aed;
   --gp-tab-active-text: #ffffff;
 }
 
@@ -658,7 +658,7 @@ html:not(.dark) .gp-app-table[data-ods='table'] tbody tr:nth-child(even) th {
 }
 html:not(.dark) .gp-app-table[data-ods='table'] tr:hover {
   background: rgba(0, 80, 215, 0.06) !important;
-  box-shadow: inset 3px 0 0 #000e9c !important;
+  box-shadow: inset 3px 0 0 #8b5cf6 !important;
 }
 html:not(.dark) .gp-app-table[data-ods='table'] tr.gp-add-server-row:hover {
   background: transparent !important;
@@ -760,7 +760,7 @@ html:not(.dark) .gp-status-badge--starting[data-ods='badge'],
 html:not(.dark) .gp-status-badge--restarting[data-ods='badge'],
 html:not(.dark) .gp-status-badge--info[data-ods='badge'] {
   background: rgba(0, 80, 215, 0.1) !important;
-  color: #000e9c !important;
+  color: #8b5cf6 !important;
 }
 
 /* ─────────────────────────────────────────────────────
@@ -788,8 +788,8 @@ html:not(.dark) .gp-app-button--neutral[data-ods='button'] {
 }
 html:not(.dark) .gp-app-button--neutral[data-ods='button']:hover {
   background: #e4edf8 !important;
-  border-color: #000e9c !important;
-  color: #000e9c !important;
+  border-color: #8b5cf6 !important;
+  color: #8b5cf6 !important;
 }
 html:not(.dark) .gp-app-button--ghost[data-ods='button'] {
   color: #334155 !important;
@@ -801,8 +801,8 @@ html:not(.dark) .gp-app-button--ghost[data-ods='button'] {
 html:not(.dark) .gp-app-button--neutral.gp-preset-active[data-ods='button'],
 html:not(.dark) .gp-app-button--neutral.gp-preset-active[data-ods='button']:hover {
   background: rgba(0, 80, 215, 0.10) !important;
-  border-color: #0050d7 !important;
-  color: #0050d7 !important;
+  border-color: #8b5cf6 !important;
+  color: #8b5cf6 !important;
   box-shadow: 0 0 0 2px rgba(0, 80, 215, 0.35) !important;
   font-weight: 700 !important;
 }
@@ -897,10 +897,10 @@ html:not(.dark) .gp-log-prompt-toast {
   box-shadow: 0 8px 32px rgba(10, 30, 80, 0.16) !important;
 }
 html:not(.dark) .gp-log-prompt-toast .bg-\[linear-gradient\(90deg\,\#22d3ee_0\%\,\#0891b2_100\%\)\] {
-  background: linear-gradient(90deg, #000e9c 0%, #002dbe 100%) !important;
+  background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%) !important;
 }
 html:not(.dark) .gp-log-prompt-toast .text-cyan-300,
-html:not(.dark) .gp-log-prompt-toast .text-cyan-200 { color: #000e9c !important; }
+html:not(.dark) .gp-log-prompt-toast .text-cyan-200 { color: #8b5cf6 !important; }
 html:not(.dark) .gp-log-prompt-toast .text-slate-100 { color: #1e293b !important; }
 html:not(.dark) .gp-log-prompt-toast .text-slate-300 { color: #475569 !important; }
 html:not(.dark) .gp-log-prompt-toast .border-white\/10 { border-color: rgba(0,80,215,0.12) !important; }
@@ -1061,12 +1061,12 @@ html:not(.dark) .hover\:bg-gray-600:hover {
       Locally restore white text on blue/red accent surfaces.
    ───────────────────────────────────────────────────── */
 
-html:not(.dark) [class~="bg-[#000e9c]"],
-html:not(.dark) [class~="bg-[#002dbe]"],
+html:not(.dark) [class~="bg-[#8b5cf6]"],
+html:not(.dark) [class~="bg-[#7c3aed]"],
 html:not(.dark) .bg-red-500,
 html:not(.dark) .bg-red-600,
 html:not(.dark) .bg-red-700,
-html:not(.dark) .hover\:bg-\[\#002dbe\]:hover,
+html:not(.dark) .hover\:bg-\[\#7c3aed\]:hover,
 html:not(.dark) .hover\:bg-red-500:hover,
 html:not(.dark) .hover\:bg-red-700:hover {
   --gp-text-white: #ffffff;
@@ -1127,7 +1127,7 @@ html:not(.dark) .gp-sidebar-nav .gp-app-button--ghost[data-ods='button'][aria-di
 
 /* ─────────────────────────────────────────────────────
    CONSOLE PANEL: light-mode — OVHcloud blue theme
-   Header/footer: #000e9c. Terminal: deep navy.
+   Header/footer: #8b5cf6. Terminal: deep navy.
    Local variable overrides ensure the active tab (white
    pill) and all text are readable on the blue background.
    ───────────────────────────────────────────────────── */
@@ -1154,7 +1154,7 @@ html:not(.dark) .gp-console-panel {
    * Badge on "Gamepanel logs" tab: override accent-secondary to a bright blue
    * so it stays visible against the dark navy console header.
    */
-  --gp-ods-accent-secondary: #157eea;
+  --gp-ods-accent-secondary: #a78bfa;
 }
 
 /* Header + footer bars — muted dark navy, not vivid blue */
@@ -1232,7 +1232,7 @@ html:not(.dark) .gp-game-servers-table .gp-btn-logs[data-ods='button']:not([disa
   color: #ffffff !important;
 }
 html:not(.dark) .gp-game-servers-table .gp-btn-logs[data-ods='button']:not([disabled]):hover {
-  background: #157eea !important;
+  background: #a78bfa !important;
   border-color: #0062c3 !important;
   color: #ffffff !important;
 }
@@ -1265,14 +1265,14 @@ html:not(.dark) :is(.gp-game-servers-mobile, .gp-game-servers-grid) .gp-btn-cons
   /* Override the var the layered `.text-white` utility reads — a plain `color` would lose to it
      (layered !important beats unlayered !important regardless of specificity). */
   --gp-text-white: #ffffff;
-  background-color: #0050d7 !important;
-  border-color: #0050d7 !important;
+  background-color: #8b5cf6 !important;
+  border-color: #8b5cf6 !important;
   color: #ffffff !important;
 }
 html:not(.dark) :is(.gp-game-servers-mobile, .gp-game-servers-grid) .gp-btn-console-mobile[data-ods='button']:not([disabled]):hover {
   --gp-text-white: #ffffff;
-  background-color: #157eea !important;
-  border-color: #157eea !important;
+  background-color: #a78bfa !important;
+  border-color: #a78bfa !important;
   color: #ffffff !important;
 }
 
@@ -1356,7 +1356,7 @@ html:not(.dark) :is(.gp-game-servers-table, .gp-game-servers-mobile, .gp-game-se
 html:not(.dark) :is(.gp-game-servers-table, .gp-game-servers-mobile, .gp-game-servers-grid) .gp-status-badge[data-ods='button'].text-cyan-300 {
   background: rgba(0, 14, 156, 0.08) !important;
   border-color: rgba(0, 14, 156, 0.32) !important;
-  color: #000e9c !important;
+  color: #8b5cf6 !important;
 }
 html:not(.dark) :is(.gp-game-servers-table, .gp-game-servers-mobile, .gp-game-servers-grid) .gp-status-badge[data-ods='button'].text-orange-300 {
   background: rgba(194, 65, 12, 0.08) !important;
@@ -1404,7 +1404,7 @@ html:not(.dark) .gp-settings-modal .gp-settings-menu-btn.gp-app-button--ghost[da
 }
 html:not(.dark) .gp-settings-modal .gp-settings-menu-btn.gp-app-button--ghost[data-ods='button']:not([class~="bg-[var(--gp-primary-300)]"]):not([disabled]):not([aria-disabled='true']):hover {
   background: rgba(0, 14, 156, 0.07) !important;
-  color: #000e9c !important;
+  color: #8b5cf6 !important;
 }
 
 /* Disabled tab */
@@ -1446,11 +1446,11 @@ html:not(.dark) .gp-settings-modal .text-yellow-400 {
 }
 /* "I understand, open terminal" button */
 html:not(.dark) .gp-settings-modal .bg-yellow-500\/90 {
-  background-color: #000e9c !important;
+  background-color: #8b5cf6 !important;
   color: #ffffff !important;
 }
 html:not(.dark) .gp-settings-modal .hover\:bg-yellow-400:hover {
-  background-color: #002dbe !important;
+  background-color: #7c3aed !important;
 }
 
 /* ── SSH TERMINAL — status badge colors ── */
@@ -1460,12 +1460,12 @@ html:not(.dark) .gp-settings-modal .text-yellow-300 { color: #b45309 !important;
 
 /* ── BACKUP TAB — "Create backup now" button ── */
 html:not(.dark) .gp-settings-modal button.bg-gray-700:not([data-ods]) {
-  background-color: #000e9c !important;
+  background-color: #8b5cf6 !important;
   color: #ffffff !important;
   border: none !important;
 }
 html:not(.dark) .gp-settings-modal button.bg-gray-700:not([data-ods]):hover {
-  background-color: #002dbe !important;
+  background-color: #7c3aed !important;
 }
 
 /* ── FILE MANAGER — blue buttons & elements ── */
@@ -1475,7 +1475,7 @@ html:not(.dark) .gp-settings-modal [data-ods='button'][class~="bg-[#0050D7]"]:no
   color: #ffffff !important;
 }
 html:not(.dark) .gp-settings-modal [data-ods='button'][class~="bg-[#0050D7]"]:not([disabled]):hover {
-  background: #157eea !important;
+  background: #a78bfa !important;
   color: #ffffff !important;
 }
 
@@ -1496,7 +1496,7 @@ html:not(.dark) .gp-settings-modal .gp-path-breadcrumb {
 html:not(.dark) .gp-settings-modal .text-red-400    { color: #dc2626 !important; }
 html:not(.dark) .gp-settings-modal .text-emerald-400 { color: #059669 !important; }
 /* bg-gp-surface-input already handled globally; bg-gray-900/30 already handled globally */
-/* focus border: --color-cyan-400 = #000e9c in light mode → navy blue focus ring ✓ */
+/* focus border: --color-cyan-400 = #8b5cf6 in light mode → navy blue focus ring ✓ */
 
 /* ─────────────────────────────────────────────────────
    HOST STATUS — chart tooltip (light mode)
@@ -1571,4 +1571,27 @@ html:not(.dark) .gp-install-config-dialog .hover\:bg-gray-600\/60:hover {
 html:has(.fixed.inset-0),
 body:has(.fixed.inset-0) {
   overflow: hidden !important;
+}
+
+
+/* Zyro Panel brand tokens */
+:root {
+  --color-cyan-400: #8b5cf6;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary-foreground: #6d28d9;
+  --accent: #8b5cf6;
+  --ring: #8b5cf6;
+  --chart-1: #8b5cf6;
+  --sidebar-primary: #8b5cf6;
+  --sidebar-ring: #8b5cf6;
+}
+.dark {
+  --color-cyan-400: #a78bfa;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --accent: #8b5cf6;
+  --ring: #a78bfa;
+  --sidebar-primary: #8b5cf6;
+  --sidebar-ring: #a78bfa;
 }

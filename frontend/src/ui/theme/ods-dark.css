@@ -4,10 +4,10 @@
     --gp-primary-200: var(--color-cyan-400);
     --gp-primary-300: var(--color-cyan-400);
     --gp-tab-active-text: #031126;
-    --gp-primary-400: #157eea;
-    --gp-primary-500: #0050d7;
-    --gp-primary-600: #002dbe;
-    --gp-primary-700: #000e9c;
+    --gp-primary-400: #a78bfa;
+    --gp-primary-500: #8b5cf6;
+    --gp-primary-600: #7c3aed;
+    --gp-primary-700: #8b5cf6;
     --gp-ods-accent-primary: var(--gp-primary-500);
     --gp-ods-accent-secondary: var(--gp-primary-400);
   }

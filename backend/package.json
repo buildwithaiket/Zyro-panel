@@ -1,7 +1,7 @@
 {
-  "name": "game-panel-backend",
+  "name": "zyro-panel-backend",
   "version": "1.6.0",
-  "description": "Game Panel Backend",
+  "description": "Zyro Panel Backend",
   "type": "module",
   "main": "dist/index.js",
   "engines": {
