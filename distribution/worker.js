@@ -38,6 +38,15 @@ async function handle(request, env) {
   if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (url.pathname === "/health") return json({ ok: true, service: "zyro-panel-distribution" });
 
+  if (url.pathname === "/install.sh" && request.method === "GET") {
+    const response = await github("/repos/" + REPO + "/contents/distribution/install.sh?ref=main", env);
+    if (!response.ok) return json({ error: "Unable to load the installer bootstrap" }, 502);
+    const file = await response.json();
+    const binary = atob(String(file.content || "").replace(/\\s/g, ""));
+    const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+    return new Response(new TextDecoder().decode(bytes), { headers: { "content-type": "text/x-shellscript; charset=utf-8", "cache-control": "no-store" } });
+  }
+
   if (url.pathname === "/admin/licenses" && request.method === "POST") {
     if (!env.ADMIN_TOKEN || bearer(request) !== env.ADMIN_TOKEN) return json({ error: "Unauthorized" }, 401);
     let body;
@@ -103,14 +112,14 @@ async function handle(request, env) {
   }
 
   if (url.pathname === "/v1/release/latest" && request.method === "GET") {
-    const auth = await authorizeFromQuery(url, env);
+    const auth = await authorizeRequest(request, env);
     if (!auth) return json({ error: "Installation is not authorised" }, 403);
     const response = await github("/repos/" + REPO + "/releases/latest", env);
     if (!response.ok) return json({ error: "Unable to read the latest Zyro release", upstreamStatus: response.status }, 502);
     const release = await response.json();
     const asset = (release.assets || []).find(item => item.name === BUNDLE_ASSET);
     if (!asset) return json({ error: "The latest release does not contain the Zyro installer bundle" }, 404);
-    return json({ version: release.tag_name, name: release.name, publishedAt: release.published_at, asset: { name: asset.name, size: asset.size, url: "/v1/download?token=" + encodeURIComponent(url.searchParams.get("token")) + "&installationId=" + encodeURIComponent(url.searchParams.get("installationId")) } });
+    return json({ version: release.tag_name, name: release.name, publishedAt: release.published_at, asset: { name: asset.name, size: asset.size, url: "/v1/download?installationId=" + encodeURIComponent(url.searchParams.get("installationId")) + "&asset=zyro-panel-bundle.tar.gz" }, checksumUrl: "/v1/download?installationId=" + encodeURIComponent(url.searchParams.get("installationId")) + "&asset=SHA256SUMS" });
   }
 
   if (url.pathname === "/v1/download" && request.method === "GET") {
@@ -119,8 +128,10 @@ async function handle(request, env) {
     const releaseResponse = await github("/repos/" + REPO + "/releases/latest", env);
     if (!releaseResponse.ok) return json({ error: "Unable to read the latest Zyro release", upstreamStatus: releaseResponse.status }, 502);
     const release = await releaseResponse.json();
-    const asset = (release.assets || []).find(item => item.name === BUNDLE_ASSET);
-    if (!asset) return json({ error: "Installer bundle not found in latest release" }, 404);
+    const requestedAsset = url.searchParams.get("asset") || BUNDLE_ASSET;
+    if (![BUNDLE_ASSET, "SHA256SUMS"].includes(requestedAsset)) return json({ error: "Unsupported release asset" }, 400);
+    const asset = (release.assets || []).find(item => item.name === requestedAsset);
+    if (!asset) return json({ error: "Release asset not found: " + requestedAsset }, 404);
     const assetResponse = await github("/repos/" + REPO + "/releases/assets/" + asset.id, env, "application/octet-stream");
     if (![200, 302, 301].includes(assetResponse.status)) return json({ error: "GitHub did not authorise the release download", upstreamStatus: assetResponse.status }, 502);
     const location = assetResponse.headers.get("location");
@@ -130,8 +141,9 @@ async function handle(request, env) {
 
   return json({ error: "Not found" }, 404);
 }
-async function authorizeFromQuery(url, env) {
-  const token = url.searchParams.get("token") || "";
+async function authorizeRequest(request, env) {
+  const url = new URL(request.url);
+  const token = bearer(request) || url.searchParams.get("token") || "";
   const installationId = url.searchParams.get("installationId") || "";
   if (!token || !validId(installationId)) return false;
   const row = await env.DB.prepare("SELECT id FROM licenses WHERE status='active' AND installation_id=? AND installation_token_hash=?")
