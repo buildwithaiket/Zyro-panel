@@ -6,15 +6,15 @@ FROM alpine:3.24
 ARG IMAGE_CREATED="unknown"
 ARG IMAGE_REVISION="unknown"
 ARG IMAGE_VERSION="dev"
-ARG IMAGE_SOURCE="https://github.com/ovh/game-panel"
+ARG IMAGE_SOURCE="https://github.com/buildwithaiket/Zyro-panel"
 
-LABEL org.opencontainers.image.title="Game Panel Updater Image" \
-    org.opencontainers.image.description="One-shot updater image for Game Panel installations." \
+LABEL org.opencontainers.image.title="Zyro Panel Updater Image" \
+    org.opencontainers.image.description="One-shot updater image for Zyro Panel installations." \
     org.opencontainers.image.created="${IMAGE_CREATED}" \
     org.opencontainers.image.revision="${IMAGE_REVISION}" \
     org.opencontainers.image.version="${IMAGE_VERSION}" \
     org.opencontainers.image.source="${IMAGE_SOURCE}" \
-    org.opencontainers.image.vendor="OVHcloud" \
+    org.opencontainers.image.vendor="Zyro" \
     org.opencontainers.image.licenses="Apache-2.0" \
     org.opencontainers.image.base.name="alpine:3.24"
 
