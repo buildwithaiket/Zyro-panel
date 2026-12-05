@@ -118,7 +118,15 @@ async function handle(request, env) {
     if (!response.ok) return json({ error: "Unable to read Zyro releases", upstreamStatus: response.status }, 502);
     const entries = await response.json();
     const releases = (Array.isArray(entries) ? entries : []).filter(item => item && item.draft !== true && typeof item.tag_name === "string");
-    return json(releases);
+    return json(releases.map(item => ({
+      tag_name: item.tag_name,
+      name: item.name,
+      body: item.body,
+      html_url: null,
+      published_at: item.published_at,
+      draft: false,
+      prerelease: item.prerelease === true
+    })));
   }
 
   if (url.pathname === "/v1/release/latest" && request.method === "GET") {
