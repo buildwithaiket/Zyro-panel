@@ -1,6 +1,6 @@
 import { getAppVersion } from './appInfo.js';
 
-const GAMEPANEL_IMAGE_REGISTRY = 'ovhcom';
+const GAMEPANEL_IMAGE_REGISTRY = 'zyro-panel';
 
 export function gamePanelImageTag(): string {
     return getAppVersion().replace(/^v/, '');
