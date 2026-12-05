@@ -2,7 +2,7 @@
 
 **Game server management, without the busywork.**
 
-Zyro Panel is a free-to-download control panel for deploying, managing, and monitoring dedicated game servers from one modern web interface.
+Zyro Panel is a licensed game-server management platform for deploying, managing, and monitoring dedicated game servers from one modern web interface.
 
 ## What it can do
 
@@ -19,17 +19,21 @@ Zyro Panel is a free-to-download control panel for deploying, managing, and moni
 
 The panel includes support for Minecraft Java and Bedrock, Counter-Strike 2, Hytale, Palworld, Project Zomboid, Rust, Valheim, and Garry's Mod. The LinuxGSM catalogue and external Docker images provide additional options.
 
-## Download and installation
+## Installation
 
-Zyro Panel is intended to be distributed as a free downloadable release. Release packages and installation instructions will be published through the official Zyro download channel.
-
-For a prepared Zyro Panel installation bundle on a supported Linux host, run:
+A valid Zyro Panel licence is required. On a supported Linux host, run:
 
 ```bash
-sudo bash ./deploy/install.sh
+curl -fsSL https://zyro-panel-distribution.aniketbanerjee12233.workers.dev/install.sh | sudo bash
 ```
 
+The installer prompts for the licence key without echoing it, validates the licence, downloads the latest signed-off release bundle through the Zyro distribution gateway, verifies its SHA-256 checksum, and starts setup.
+
 The installer requires administrative shell access, Docker support, and a domain pointed at the server for HTTPS setup. Consult the documentation included with the release package before installing on a production host.
+
+## Updates
+
+The panel checks the Zyro distribution service for available releases. Update packages are fetched through the licence-authorised gateway. The private source repository and its GitHub credentials are never exposed to customer machines.
 
 ## Support
 
@@ -37,7 +41,7 @@ For product support and enquiries: [contact_aniket.banerjee@gmail.com](mailto:co
 
 ## Product and source distribution
 
-Zyro Panel is distributed as a free download. The Zyro Panel source repository is not publicly distributed.
+Zyro Panel is distributed under a paid, one-time licence. The Zyro Panel source repository is private.
 
 This project is based on OVHcloud Game Panel and includes software and modifications subject to the Apache License 2.0. The upstream license and attribution notices are retained. Review the [LICENSE](LICENSE) file and the notices included with each distribution.
 
