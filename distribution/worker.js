@@ -111,6 +111,16 @@ async function handle(request, env) {
     return json({ success: true });
   }
 
+  if (url.pathname === "/v1/releases" && request.method === "GET") {
+    const auth = await authorizeRequest(request, env);
+    if (!auth) return json({ error: "Installation is not authorised" }, 403);
+    const response = await github("/repos/" + REPO + "/releases?per_page=100", env);
+    if (!response.ok) return json({ error: "Unable to read Zyro releases", upstreamStatus: response.status }, 502);
+    const entries = await response.json();
+    const releases = (Array.isArray(entries) ? entries : []).filter(item => item && item.draft !== true && typeof item.tag_name === "string");
+    return json(releases);
+  }
+
   if (url.pathname === "/v1/release/latest" && request.method === "GET") {
     const auth = await authorizeRequest(request, env);
     if (!auth) return json({ error: "Installation is not authorised" }, 403);
@@ -125,7 +135,11 @@ async function handle(request, env) {
   if (url.pathname === "/v1/download" && request.method === "GET") {
     const auth = await authorizeFromQuery(url, env);
     if (!auth) return json({ error: "Installation is not authorised" }, 403);
-    const releaseResponse = await github("/repos/" + REPO + "/releases/latest", env);
+    const tag = url.searchParams.get("tag");
+    const releasePath = tag
+      ? "/repos/" + REPO + "/releases/tags/" + encodeURIComponent(tag)
+      : "/repos/" + REPO + "/releases/latest";
+    const releaseResponse = await github(releasePath, env);
     if (!releaseResponse.ok) return json({ error: "Unable to read the latest Zyro release", upstreamStatus: releaseResponse.status }, 502);
     const release = await releaseResponse.json();
     const requestedAsset = url.searchParams.get("asset") || BUNDLE_ASSET;
