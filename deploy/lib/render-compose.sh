@@ -63,8 +63,9 @@ ensure_env_defaults() {
   env_file_append_if_missing "$ENV_FILE" 'TELEMETRY_ENABLED' "true"
   env_file_append_if_missing "$ENV_FILE" 'TELEMETRY_API_BASE_URL' "$telemetry_api_base_url"
   env_file_append_if_missing "$ENV_FILE" 'GAMEPANEL_APP_ROOT' "$APP_ROOT"
-  env_file_append_if_missing "$ENV_FILE" 'GAMEPANEL_REPOSITORY_URL' \
-    "${GP_UPDATE_REPO_URL:-https://github.com/ovh/game-panel.git}"
+  env_file_append_if_missing "$ENV_FILE" 'ZYRO_DISTRIBUTION_API_URL' "https://zyro-panel-distribution.aniketbanerjee12233.workers.dev"
+  env_file_append_if_missing "$ENV_FILE" 'ZYRO_INSTALLATION_ID' ""
+  env_file_append_if_missing "$ENV_FILE" 'ZYRO_INSTALLATION_TOKEN' ""
 }
 
 ensure_games_network() {
@@ -122,7 +123,9 @@ services:
       ADMIN_USERNAME: "${ADMIN_USERNAME}"
       ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
       GAMEPANEL_APP_ROOT: "${GAMEPANEL_APP_ROOT}"
-      GAMEPANEL_REPOSITORY_URL: "${GAMEPANEL_REPOSITORY_URL}"
+      ZYRO_DISTRIBUTION_API_URL: "${ZYRO_DISTRIBUTION_API_URL}"
+      ZYRO_INSTALLATION_ID: "${ZYRO_INSTALLATION_ID}"
+      ZYRO_INSTALLATION_TOKEN: "${ZYRO_INSTALLATION_TOKEN}"
       DOCKER_SOCKET: "${DOCKER_SOCKET}"
       COMPOSE_PROJECT_NAME: "${COMPOSE_PROJECT_NAME}"
       GAMEPANEL_GAMES_NETWORK: "__GAMES_NETWORK__"
