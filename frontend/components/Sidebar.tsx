@@ -5,6 +5,7 @@ import { getAppVersion } from '../utils/appInfo';
 import type { AuthUser } from '../utils/permissions';
 import { useTheme } from '../contexts/ThemeContext';
 import {
+  AppButton,
   AppModal,
   AppModalBody,
   AppModalContent,
@@ -278,7 +279,7 @@ export function Sidebar({
               About Zyro Panel
             </AppModalTitle>
             <AppModalDescription className={isDark ? 'text-slate-400' : 'text-[#64748b]'}>
-              A free-to-download game server management panel.
+              A game server management platform with a one-time licence.
             </AppModalDescription>
           </AppModalHeader>
           <AppModalBody className="space-y-4 p-6 text-sm leading-6">
