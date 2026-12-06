@@ -17,6 +17,12 @@ Zyro Panel is the private management platform for our own Minecraft server-hosti
 
 Minecraft Java and Bedrock are the primary hosting targets. Other game integrations remain available in the codebase where useful.
 
+## Hosting-business scope
+
+The current deployment is a **single-node operator control panel**. It includes manual user creation, per-server access permissions, server lifecycle controls, monitoring, files, backups, and game installation.
+
+The following hosting-business systems are not implemented yet and must not be treated as available: customer self-registration or checkout, paid plans, automated billing and renewals, payment-gateway integration, plan-based CPU/RAM/storage/backup quotas, automated node provisioning, multi-node scheduling, and customer support/ticket workflows. Until those are built and tested, customer onboarding and billing must be handled manually by the operator.
+
 ## Deployment
 
 Zyro Panel is deployed directly from this private repository to infrastructure we control. There is no customer licence activation, distribution gateway, or external release service.
