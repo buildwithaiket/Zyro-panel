@@ -13,9 +13,7 @@ interface PanelUserListItem {
 interface UsersPanelProps {
   users: PanelUserListItem[];
   usersLoading: boolean;
-  userLimitReached: boolean;
   highlightedUserId: number | null;
-  maxUsers: number;
   setFeedback: (feedback: { type: 'success' | 'error'; text: string } | null) => void;
   setCreateModalOpen: (open: boolean) => void;
   openUserEdit: (user: PanelUserListItem) => void;
@@ -26,9 +24,7 @@ interface UsersPanelProps {
 export function UsersPanel({
   users,
   usersLoading,
-  userLimitReached,
   highlightedUserId,
-  maxUsers,
   setFeedback,
   setCreateModalOpen,
   openUserEdit,
@@ -43,26 +39,14 @@ export function UsersPanel({
             <Users className="h-5 w-5 text-[var(--color-cyan-400)]" />
             Users
           </h2>
-          {userLimitReached && (
-            <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs text-amber-300">
-              Max {maxUsers}
-            </span>
-          )}
         </div>
         <div className="flex items-center gap-3">
           <AppButton
             onClick={() => {
-              if (userLimitReached) {
-                setFeedback({
-                  type: 'error',
-                  text: `User limit reached (${maxUsers} max).`,
-                });
-                return;
-              }
               setFeedback(null);
               setCreateModalOpen(true);
             }}
-            disabled={userLimitReached}
+            
             className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[var(--color-cyan-400)]/55 bg-[#0b1728] px-4 text-sm font-semibold text-[var(--color-cyan-400)] transition-colors hover:border-[var(--color-cyan-400)] hover:text-[var(--color-cyan-400)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus className="h-4 w-4" />
