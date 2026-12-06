@@ -1,5 +1,4 @@
 import path from 'node:path';
-import { gamePanelImage } from './utils/images.js';
 
 function mustEnv(name: string): string {
     const v = process.env[name];
