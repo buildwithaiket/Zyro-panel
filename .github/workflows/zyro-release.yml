@@ -45,8 +45,6 @@ jobs:
               echo "Tag $tag already exists." >&2
               exit 1
             fi
-            git tag "$tag" "$GITHUB_SHA"
-            git push origin "$tag"
           else
             tag="$GITHUB_REF_NAME"
           fi
@@ -95,6 +93,6 @@ jobs:
           gh release create "${{ steps.release.outputs.tag }}" \
             dist/zyro-panel-bundle.tar.gz \
             dist/SHA256SUMS \
-            --verify-tag \
+            --target "$GITHUB_SHA" \
             --title "Zyro Panel ${{ steps.release.outputs.tag }}" \
             --generate-notes
