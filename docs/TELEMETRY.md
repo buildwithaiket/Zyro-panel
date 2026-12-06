@@ -1,6 +1,6 @@
 # 📡 Telemetry
 
-OVHcloud Game Panel sends anonymous usage telemetry by default. The collected data helps guide development priorities and improve support for the most-used games.
+Zyro Panel telemetry is disabled by default. If an operator explicitly enables it and configures a telemetry endpoint, the panel can send installation and game lifecycle events to that endpoint. Zyro does not send telemetry to OVHcloud by default.
 
 ## Sent on panel install / update
 
