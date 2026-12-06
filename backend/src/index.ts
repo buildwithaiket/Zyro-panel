@@ -23,7 +23,6 @@ import { startLinuxGsmManifestRefreshJob } from './services/linuxGsmManifest.js'
 import { startFileTransferCleanupJob } from './services/fileTransfers.js';
 import { startDownloadTokenCleanupJob } from './services/downloadTokens.js';
 import { startScheduledTaskRunner } from './services/scheduledTasks.js';
-import { reconcileStalePanelUpdate } from './services/panelUpdates.js';
 import { nowIso } from './utils/time.js';
 
 const { port, frontendUrl, trustProxy } = getConfig();
@@ -137,11 +136,6 @@ async function startServer(): Promise<void> {
     // Make sure the games network exists and every game container sits on it
     await reconcileGamesNetwork().catch((error) => {
       logError('APP:STARTUP:GAMES_NETWORK', error);
-    });
-
-    // Clear a panel update job left dangling by an interrupted updater
-    await reconcileStalePanelUpdate().catch((error) => {
-      logError('APP:STARTUP:PANEL_UPDATE_RECONCILE', error);
     });
 
     // Then listen to live Docker health changes
