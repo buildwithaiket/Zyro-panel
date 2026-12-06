@@ -120,57 +120,9 @@ function versionFromTag(tag: string): string | null {
 let releasesCache: { fetchedAt: number; releases: PanelReleaseNotes[] } | null = null;
 
 async function fetchReleaseNotes(): Promise<PanelReleaseNotes[]> {
-  const now = Date.now();
-  if (releasesCache && now - releasesCache.fetchedAt < RELEASES_CACHE_TTL_MS) {
-    return releasesCache.releases;
-  }
-
-  const config = getConfig();
-  if (!config.distributionInstallationId || !config.distributionInstallationToken) {
-    throw Object.assign(new Error('This installation is not connected to the Zyro distribution service'), { statusCode: 503 });
-  }
-  const releasesUrl = new URL('/v1/releases', config.distributionApiUrl);
-  releasesUrl.searchParams.set('installationId', config.distributionInstallationId);
-  const response = await fetch(releasesUrl, {
-    headers: {
-      Authorization: `Bearer ${config.distributionInstallationToken}`,
-      Accept: 'application/json',
-    },
-  });
-
-  if (!response.ok) {
-    throw Object.assign(new Error(`Unable to fetch Zyro releases (${response.status})`), { statusCode: 502 });
-  }
-
-  const body = await response.json();
-  const entries: GitHubRelease[] = Array.isArray(body) ? body : [];
-  const releases: PanelReleaseNotes[] = [];
-
-  for (const entry of entries) {
-    if (!entry || entry.draft === true) continue;
-    const tagName = typeof entry.tag_name === 'string' ? entry.tag_name : null;
-    const version = tagName ? versionFromTag(tagName) : null;
-    if (!version) continue;
-
-    releases.push({
-      version,
-      name: typeof entry.name === 'string' && entry.name.trim() ? entry.name : null,
-      body: typeof entry.body === 'string' && entry.body.trim() ? entry.body : null,
-      htmlUrl: typeof entry.html_url === 'string' ? entry.html_url : null,
-      publishedAt: typeof entry.published_at === 'string' ? entry.published_at : null,
-      prerelease: entry.prerelease === true,
-    });
-  }
-
-  releases.sort((a, b) => {
-    const parsedA = parseVersion(a.version);
-    const parsedB = parseVersion(b.version);
-    if (!parsedA || !parsedB) return 0;
-    return compareVersions(parsedB, parsedA);
-  });
-
-  releasesCache = { fetchedAt: now, releases };
-  return releases;
+  // Zyro is deployed as private, operator-managed infrastructure.
+  // Panel updates are applied from the checked-out source tree with deploy/update.sh.
+  return [];
 }
 
 async function fetchAvailableVersions(): Promise<string[]> {
@@ -313,9 +265,6 @@ export async function startPanelUpdate(input: {
         `GP_UPDATE_VERSION=${targetVersion}`,
         `GP_UPDATE_FROM_VERSION=${currentVersion}`,
         `GP_UPDATE_TAG=${targetTag}`,
-        `GP_DISTRIBUTION_API_URL=${config.distributionApiUrl}`,
-        `GP_INSTALLATION_ID=${config.distributionInstallationId ?? ''}`,
-        `GP_INSTALLATION_TOKEN=${config.distributionInstallationToken ?? ''}`,
         `GP_APP_ROOT=${config.gamepanelAppRoot}`,
         `GP_COMPOSE_PROJECT_NAME=${config.composeProjectName}`,
         `GP_UPDATER_IMAGE=${config.updaterImage}`,

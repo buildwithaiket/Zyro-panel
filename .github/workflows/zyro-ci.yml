@@ -48,11 +48,4 @@ jobs:
           bash -n deploy/lib/update-common.sh
           bash -n deploy/lib/render-compose.sh
           bash -n docker-images/gamepanel/updater/update-runner.sh
-          bash -n distribution/install.sh
-          node --check distribution/worker.js
 
-      - name: Build Zyro updater image
-        run: |
-          docker build --platform linux/amd64 \
-            -f docker-images/gamepanel/updater/Dockerfile \
-            -t zyro-panel/gamepanel-updater:ci .

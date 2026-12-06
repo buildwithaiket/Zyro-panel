@@ -80,9 +80,6 @@ type AppConfig = {
     composeProjectName: string;
     gamesNetwork: string;
     updaterImage: string;
-    distributionApiUrl: string;
-    distributionInstallationId: string | null;
-    distributionInstallationToken: string | null;
     instanceId: string | null;
     instanceSecret: string | null;
     telemetryEnabled: boolean;
@@ -122,9 +119,6 @@ export function getConfig(): AppConfig {
         composeProjectName: envOrDefault('COMPOSE_PROJECT_NAME', 'gamepanel'),
         gamesNetwork: envOrDefault('GAMEPANEL_GAMES_NETWORK', 'gamepanel-games'),
         updaterImage: envOrDefault('GAMEPANEL_UPDATER_IMAGE', gamePanelImage('gamepanel-updater')),
-        distributionApiUrl: envOrDefault('ZYRO_DISTRIBUTION_API_URL', 'https://zyro-panel-distribution.aniketbanerjee12233.workers.dev'),
-        distributionInstallationId: process.env.ZYRO_INSTALLATION_ID?.trim() || null,
-        distributionInstallationToken: process.env.ZYRO_INSTALLATION_TOKEN?.trim() || null,
         instanceId: process.env.APP_INSTANCE_ID?.trim() || null,
         instanceSecret: process.env.APP_INSTANCE_SECRET?.trim() || null,
         telemetryEnabled: boolEnv('TELEMETRY_ENABLED', false),

@@ -496,9 +496,6 @@ write_env_file() {
   local instance_id="$2"
   local instance_secret="$3"
   local telemetry_enabled="$4"
-  local distribution_api_url="$5"
-  local distribution_installation_id="$6"
-  local distribution_installation_token="$7"
 
   cat >"$ENV_FILE" <<EOF
 PORT=3001
@@ -514,9 +511,6 @@ APP_INSTANCE_ID=$(escape_env_value "$instance_id")
 APP_INSTANCE_SECRET=$(escape_env_value "$instance_secret")
 TELEMETRY_ENABLED=$(escape_env_value "$telemetry_enabled")
 TELEMETRY_API_BASE_URL=$(escape_env_value "$DB_API_BASE_URL")
-ZYRO_DISTRIBUTION_API_URL=$(escape_env_value "$distribution_api_url")
-ZYRO_INSTALLATION_ID=$(escape_env_value "$distribution_installation_id")
-ZYRO_INSTALLATION_TOKEN=$(escape_env_value "$distribution_installation_token")
 VITE_DB_API_BASE_URL=$(escape_env_value "$DB_API_BASE_URL")
 COMPOSE_PROJECT_NAME=$(escape_env_value "$COMPOSE_PROJECT_NAME")
 EOF
@@ -694,10 +688,7 @@ main() {
   else
     TELEMETRY_ENABLED="false"
   fi
-  ZYRO_DISTRIBUTION_API_URL="${GP_ZYRO_DISTRIBUTION_API_URL:-https://zyro-panel-distribution.aniketbanerjee12233.workers.dev}"
-  ZYRO_INSTALLATION_ID="${GP_ZYRO_INSTALLATION_ID:-}"
-  ZYRO_INSTALLATION_TOKEN="${GP_ZYRO_INSTALLATION_TOKEN:-}"
-  write_env_file "$JWT_SECRET" "$APP_INSTANCE_ID" "$APP_INSTANCE_SECRET" "$TELEMETRY_ENABLED" "$ZYRO_DISTRIBUTION_API_URL" "$ZYRO_INSTALLATION_ID" "$ZYRO_INSTALLATION_TOKEN"
+  write_env_file "$JWT_SECRET" "$APP_INSTANCE_ID" "$APP_INSTANCE_SECRET" "$TELEMETRY_ENABLED"
   write_compose_file
 
   log "Pulling updater image..."

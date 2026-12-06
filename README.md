@@ -1,10 +1,10 @@
 # Zyro Panel
 
-**Game server management, without the busywork.**
+**Minecraft server hosting, managed from one control panel.**
 
-Zyro Panel is a licensed game-server management platform for deploying, managing, and monitoring dedicated game servers from one modern web interface.
+Zyro Panel is the private management platform for our own Minecraft server-hosting infrastructure. It provides the control plane we use to create, operate, monitor, and support customer game servers.
 
-## What it can do
+## Current capabilities
 
 - Create, start, stop, restart, and monitor game servers
 - View live console output, logs, player counts, and resource usage
@@ -12,37 +12,33 @@ Zyro Panel is a licensed game-server management platform for deploying, managing
 - Install supported games and manage mods
 - Schedule recurring tasks
 - Configure containers, ports, and server access
-- Manage users and permissions
+- Manage customer accounts, users, and permissions
 - Monitor the host machine
 
-## Supported games
+Minecraft Java and Bedrock are the primary hosting targets. Other game integrations remain available in the codebase where useful.
 
-The panel includes support for Minecraft Java and Bedrock, Counter-Strike 2, Hytale, Palworld, Project Zomboid, Rust, Valheim, and Garry's Mod. The LinuxGSM catalogue and external Docker images provide additional options.
+## Deployment
 
-## Installation
+Zyro Panel is deployed directly from this private repository to infrastructure we control. There is no customer licence activation, distribution gateway, or external release service.
 
-A valid Zyro Panel licence is required. On a supported Linux host, run:
+On a supported Linux host with the repository checked out, run:
 
 ```bash
-curl -fsSL https://zyro-panel-distribution.aniketbanerjee12233.workers.dev/install.sh | sudo bash
+sudo bash deploy/install.sh
 ```
 
-The installer prompts for the licence key without echoing it, validates the licence, downloads the latest signed-off release bundle through the Zyro distribution gateway, verifies its SHA-256 checksum, and starts setup.
+The installer configures Docker and Compose, prepares the application directories, builds the panel services, and starts the stack. It requires administrative shell access, a supported Linux distribution, a public domain pointed at the host, and ports 80 and 443 available for HTTPS setup.
 
-The installer requires administrative shell access, Docker support, and a domain pointed at the server for HTTPS setup. Consult the documentation included with the release package before installing on a production host.
+For an existing installation, update the source checkout and run:
 
-## Updates
+```bash
+sudo bash deploy/update.sh
+```
 
-The panel checks the Zyro distribution service for available releases. Update packages are fetched through the licence-authorised gateway. The private source repository and its GitHub credentials are never exposed to customer machines.
+Keep the repository private and grant server access only to trusted operators.
 
-## Support
+## Project model
 
-For product support and enquiries: [contact_aniket.banerjee@gmail.com](mailto:contact_aniket.banerjee@gmail.com).
+Zyro Panel is internal infrastructure for our own Minecraft server-hosting business. Customer access is managed through panel accounts and permissions, not software licences.
 
-## Product and source distribution
-
-Zyro Panel is distributed under a paid, one-time licence. The Zyro Panel source repository is private.
-
-This project is based on OVHcloud Game Panel and includes software and modifications subject to the Apache License 2.0. The upstream license and attribution notices are retained. Review the [LICENSE](LICENSE) file and the notices included with each distribution.
-
-Zyro Panel is an independent project and is not affiliated with or endorsed by OVHcloud.
+The project is based on OVHcloud Game Panel and retains applicable upstream licence and attribution notices. See [LICENSE](LICENSE). Zyro Panel is an independent project and is not affiliated with or endorsed by OVHcloud.
