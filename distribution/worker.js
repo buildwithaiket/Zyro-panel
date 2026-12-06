@@ -40,7 +40,7 @@ async function handle(request, env) {
 
   if (url.pathname === "/install.sh" && request.method === "GET") {
     const response = await github("/repos/" + REPO + "/contents/distribution/install.sh?ref=main", env);
-    if (!response.ok) return json({ error: "Unable to load the installer bootstrap" }, 502);
+    if (!response.ok) return json({ error: "Unable to load the installer bootstrap", upstreamStatus: response.status }, 502);
     const file = await response.json();
     const binary = atob(String(file.content || "").replace(/\s/g, ""));
     const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
