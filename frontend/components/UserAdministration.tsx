@@ -11,7 +11,6 @@ import { ConfirmationModal } from './ConfirmationModal';
 import { UsersPanel } from './userAdministration/UsersPanel';
 import { AppButton } from '../src/ui/components';
 import {
-  MAX_USERS,
   ALL_PRESETS,
   globalPresetValues,
   normalizePermissions,
@@ -114,7 +113,6 @@ export function UserAdministration({
     () => manageableMembers.find((m) => String(m.userId) === addMemberUserId) ?? null,
     [manageableMembers, addMemberUserId]
   );
-  const userLimitReached = users.length >= MAX_USERS;
 
   const loadUsers = useCallback(async () => {
     setUsersLoading(true);
@@ -193,10 +191,6 @@ export function UserAdministration({
   }, []);
 
   const handleCreateUser = async () => {
-    if (userLimitReached) {
-      setCreateError(`User limit reached (${MAX_USERS} max).`);
-      return;
-    }
     const usernameValue = createUsername.trim();
     if (!usernameValue || !createPassword || !createPasswordConfirm) {
       setCreateError('Username and password are required.');
@@ -448,7 +442,6 @@ export function UserAdministration({
               }
             }}
             createLoading={createLoading}
-            userLimitReached={userLimitReached}
             createUsername={createUsername}
             setCreateUsername={setCreateUsername}
             createPassword={createPassword}
@@ -520,9 +513,7 @@ export function UserAdministration({
           <UsersPanel
             users={users}
             usersLoading={usersLoading}
-            userLimitReached={userLimitReached}
             highlightedUserId={highlightedUserId}
-            maxUsers={MAX_USERS}
             setFeedback={setFeedback}
             setCreateModalOpen={setCreateModalOpen}
             openUserEdit={openUserEdit}
