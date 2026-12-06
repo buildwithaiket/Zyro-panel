@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag, for example v1.0.0"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -22,15 +28,34 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Ensure tag points to main
+      - name: Create or select release tag
+        id: release
         shell: bash
+        env:
+          RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
         run: |
           set -euo pipefail
-          git fetch origin main
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            tag="$RELEASE_TAG_INPUT"
+            if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+              echo "Use a version tag such as v1.0.0." >&2
+              exit 1
+            fi
+            if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+              echo "Tag $tag already exists." >&2
+              exit 1
+            fi
+            git tag "$tag" "$GITHUB_SHA"
+            git push origin "$tag"
+          else
+            tag="$GITHUB_REF_NAME"
+          fi
+          git fetch origin main --tags
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-            echo "Release tags must point to a commit reachable from main." >&2
+            echo "Release commits must be reachable from main." >&2
             exit 1
           fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -67,9 +92,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh release create "$GITHUB_REF_NAME" \
+          gh release create "${{ steps.release.outputs.tag }}" \
             dist/zyro-panel-bundle.tar.gz \
             dist/SHA256SUMS \
             --verify-tag \
-            --title "Zyro Panel $GITHUB_REF_NAME" \
+            --title "Zyro Panel ${{ steps.release.outputs.tag }}" \
             --generate-notes
