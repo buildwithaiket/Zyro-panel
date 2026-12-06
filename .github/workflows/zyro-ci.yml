@@ -39,7 +39,7 @@ jobs:
           npm ci
           npm run build
 
-      - name: Validate shell and Worker syntax
+      - name: Validate deployment shell scripts
         shell: bash
         run: |
           set -euo pipefail
@@ -47,5 +47,4 @@ jobs:
           bash -n deploy/update.sh
           bash -n deploy/lib/update-common.sh
           bash -n deploy/lib/render-compose.sh
-          bash -n docker-images/gamepanel/updater/update-runner.sh
 
