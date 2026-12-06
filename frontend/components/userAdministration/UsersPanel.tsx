@@ -14,7 +14,6 @@ interface UsersPanelProps {
   users: PanelUserListItem[];
   usersLoading: boolean;
   highlightedUserId: number | null;
-  setFeedback: (feedback: { type: 'success' | 'error'; text: string } | null) => void;
   setCreateModalOpen: (open: boolean) => void;
   openUserEdit: (user: PanelUserListItem) => void;
   requestDeleteUser: (user: PanelUserListItem) => void;
@@ -25,7 +24,6 @@ export function UsersPanel({
   users,
   usersLoading,
   highlightedUserId,
-  setFeedback,
   setCreateModalOpen,
   openUserEdit,
   requestDeleteUser,
@@ -43,7 +41,6 @@ export function UsersPanel({
         <div className="flex items-center gap-3">
           <AppButton
             onClick={() => {
-              setFeedback(null);
               setCreateModalOpen(true);
             }}
             
