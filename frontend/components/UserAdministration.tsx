@@ -514,7 +514,6 @@ export function UserAdministration({
             users={users}
             usersLoading={usersLoading}
             highlightedUserId={highlightedUserId}
-            setFeedback={setFeedback}
             setCreateModalOpen={setCreateModalOpen}
             openUserEdit={openUserEdit}
             requestDeleteUser={requestDeleteUser}
