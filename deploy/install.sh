@@ -689,7 +689,7 @@ main() {
   JWT_SECRET="${GP_JWT_SECRET:-$(generate_secret)}"
   APP_INSTANCE_ID="${GP_APP_INSTANCE_ID:-$(generate_uuid)}"
   APP_INSTANCE_SECRET="${GP_APP_INSTANCE_SECRET:-$(generate_secret)}"
-  if is_true "${GP_TELEMETRY_ENABLED:-1}"; then
+  if is_true "${GP_TELEMETRY_ENABLED:-0}"; then
     TELEMETRY_ENABLED="true"
   else
     TELEMETRY_ENABLED="false"
