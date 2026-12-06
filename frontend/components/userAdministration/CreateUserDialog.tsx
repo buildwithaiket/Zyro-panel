@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { AlertCircle, Eye, EyeOff, Plus } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../ui/dialog';
-import { MAX_USERS } from './utils';
 import { AppButton, AppInput } from '../../src/ui/components';
 
 interface CreateUserDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   createLoading: boolean;
-  userLimitReached: boolean;
   createUsername: string;
   setCreateUsername: (value: string) => void;
   createPassword: string;
@@ -23,7 +21,6 @@ export function CreateUserDialog({
   open,
   onOpenChange,
   createLoading,
-  userLimitReached,
   createUsername,
   setCreateUsername,
   createPassword,
@@ -48,12 +45,6 @@ export function CreateUserDialog({
           </DialogHeader>
 
           <div className="space-y-5 pt-6">
-            {userLimitReached && (
-              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
-                Limit reached: maximum {MAX_USERS} users.
-              </div>
-            )}
-
             <div className="space-y-3">
               <AppInput
                 value={createUsername}
@@ -119,7 +110,7 @@ export function CreateUserDialog({
                 type="button"
                 tone="primary"
                 onClick={onCreateUser}
-                disabled={createLoading || userLimitReached}
+                disabled={createLoading}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded px-4 py-2 text-sm font-medium disabled:opacity-60"
               >
                 <Plus className="h-4 w-4" />
