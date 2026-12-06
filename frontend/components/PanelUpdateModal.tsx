@@ -197,7 +197,7 @@ export function PanelUpdateModal({ isOpen, onClose, updateInfo }: PanelUpdateMod
                 isDark ? 'border-white/10 bg-white/5 text-slate-300' : 'border-[#e2e8f0] bg-[#f8fafc] text-[#475569]'
               }`}>
                 {noLatest
-                  ? 'Up to date — no newer release found.'
+                  ? 'Zyro Panel is managed as private infrastructure. Updates are applied by an operator from the server source checkout using: sudo bash deploy/update.sh'
                   : `Your panel is up to date — v${updateInfo!.currentVersion}`}
               </div>
 

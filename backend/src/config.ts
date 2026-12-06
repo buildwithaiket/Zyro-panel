@@ -79,7 +79,6 @@ type AppConfig = {
     dockerSocket: string;
     composeProjectName: string;
     gamesNetwork: string;
-    updaterImage: string;
     instanceId: string | null;
     instanceSecret: string | null;
     telemetryEnabled: boolean;
@@ -118,7 +117,6 @@ export function getConfig(): AppConfig {
         dockerSocket: envOrDefault('DOCKER_SOCKET', '/var/run/docker.sock'),
         composeProjectName: envOrDefault('COMPOSE_PROJECT_NAME', 'gamepanel'),
         gamesNetwork: envOrDefault('GAMEPANEL_GAMES_NETWORK', 'gamepanel-games'),
-        updaterImage: envOrDefault('GAMEPANEL_UPDATER_IMAGE', gamePanelImage('gamepanel-updater')),
         instanceId: process.env.APP_INSTANCE_ID?.trim() || null,
         instanceSecret: process.env.APP_INSTANCE_SECRET?.trim() || null,
         telemetryEnabled: boolEnv('TELEMETRY_ENABLED', false),

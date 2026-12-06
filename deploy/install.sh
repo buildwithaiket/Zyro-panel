@@ -691,14 +691,6 @@ main() {
   write_env_file "$JWT_SECRET" "$APP_INSTANCE_ID" "$APP_INSTANCE_SECRET" "$TELEMETRY_ENABLED"
   write_compose_file
 
-  log "Pulling updater image..."
-  updater_image="zyro-panel/gamepanel-updater:${APP_VERSION}"
-  if docker build --pull -f "$LOCAL_SOURCE_ROOT/docker-images/gamepanel/updater/Dockerfile" -t "$updater_image" "$LOCAL_SOURCE_ROOT"; then
-    log "Built local Zyro updater image: $updater_image"
-  else
-    die "Unable to build the Zyro updater image."
-  fi
-
   log "Starting GamePanel stack..."
   compose_cmd up -d --build
   local stack_ready="true"

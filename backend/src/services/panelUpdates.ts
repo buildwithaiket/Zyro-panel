@@ -1,7 +1,6 @@
 import { panelUpdateJobRepository } from '../database/index.js';
 import { getAppVersion } from '../utils/appInfo.js';
 import { docker } from '../utils/docker/client.js';
-import { getConfig } from '../config.js';
 import { logError } from '../utils/logger.js';
 import { toIsoTimestamp, toIsoTimestampOrNull } from '../utils/time.js';
 
@@ -215,87 +214,12 @@ export async function getPanelUpdateStatus() {
   };
 }
 
-export async function startPanelUpdate(input: {
+export async function startPanelUpdate(_input: {
   version: unknown;
   startedBy: string | null;
 }): Promise<PanelUpdateStartResult> {
-  const targetVersion = normalizeApiVersion(input.version);
-  const currentVersion = getAppVersion();
-  const target = parseVersion(targetVersion);
-  const current = parseVersion(currentVersion);
-
-  if (!target || !current) {
-    throw Object.assign(new Error('Invalid local or target version'), { statusCode: 400 });
-  }
-
-  if (compareVersions(target, current) < 0) {
-    throw Object.assign(new Error('Downgrades are not supported'), { statusCode: 400 });
-  }
-
-  const availableVersions = await fetchAvailableVersions();
-  if (!availableVersions.includes(targetVersion)) {
-    throw Object.assign(new Error(`Unknown update version: ${targetVersion}`), { statusCode: 400 });
-  }
-
-  await reconcileStalePanelUpdate();
-
-  const targetTag = tagForVersion(targetVersion);
-  const jobId = await panelUpdateJobRepository.createIfNoneActive({
-    targetVersion,
-    targetTag,
-    startedBy: input.startedBy,
-  });
-  if (jobId === null) {
-    throw Object.assign(new Error('A panel update is already running'), { statusCode: 409 });
-  }
-
-  try {
-    const config = getConfig();
-    try {
-      await docker.getImage(config.updaterImage).inspect();
-    } catch {
-      throw Object.assign(new Error(`Local Zyro updater image is missing: ${config.updaterImage}`), { statusCode: 503 });
-    }
-
-    const container = await docker.createContainer({
-      Image: config.updaterImage,
-      name: `gamepanel-updater-${jobId}`,
-      Env: [
-        `GP_UPDATE_JOB_ID=${jobId}`,
-        `GP_UPDATE_VERSION=${targetVersion}`,
-        `GP_UPDATE_FROM_VERSION=${currentVersion}`,
-        `GP_UPDATE_TAG=${targetTag}`,
-        `GP_APP_ROOT=${config.gamepanelAppRoot}`,
-        `GP_COMPOSE_PROJECT_NAME=${config.composeProjectName}`,
-        `GP_UPDATER_IMAGE=${config.updaterImage}`,
-      ],
-      Labels: {
-        'gamepanel.managed': 'true',
-        'gamepanel.oneshot': 'true',
-        'gamepanel.role': 'updater',
-        'gamepanel.update.job_id': String(jobId),
-      },
-      HostConfig: {
-        AutoRemove: true,
-        Binds: [
-          `${config.gamepanelAppRoot}:${config.gamepanelAppRoot}`,
-          `${config.dockerSocket}:/var/run/docker.sock`,
-        ],
-      },
-    });
-
-    await container.start();
-    await panelUpdateJobRepository.markRunning(jobId, container.id);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Failed to start updater container';
-    await panelUpdateJobRepository.markFailed(jobId, message);
-    logError('PANEL_UPDATE:START_CONTAINER', error, { jobId, targetVersion });
-    throw Object.assign(new Error(message), { statusCode: 500 });
-  }
-
-  return {
-    started: true,
-    jobId,
-    targetVersion,
-  };
+  throw Object.assign(
+    new Error('Panel updates are managed by the host operator. Run: sudo bash deploy/update.sh from the Zyro Panel source checkout.'),
+    { statusCode: 409 }
+  );
 }
