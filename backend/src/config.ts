@@ -127,7 +127,7 @@ export function getConfig(): AppConfig {
         distributionInstallationToken: process.env.ZYRO_INSTALLATION_TOKEN?.trim() || null,
         instanceId: process.env.APP_INSTANCE_ID?.trim() || null,
         instanceSecret: process.env.APP_INSTANCE_SECRET?.trim() || null,
-        telemetryEnabled: boolEnv('TELEMETRY_ENABLED', true),
+        telemetryEnabled: boolEnv('TELEMETRY_ENABLED', false),
         databaseApiBaseUrl: urlEnv('TELEMETRY_API_BASE_URL'),
     };
 
