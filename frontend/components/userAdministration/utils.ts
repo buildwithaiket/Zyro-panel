@@ -298,8 +298,6 @@ export const CS2_PRESETS = [
 
 export const ALL_PRESETS = [...SERVER_PRESETS, ...MINECRAFT_PRESETS, ...HYTALE_PRESETS, ...PALWORLD_PRESETS, ...PROJECT_ZOMBOID_PRESETS, ...RUST_PRESETS, ...VALHEIM_PRESETS, ...CS2_PRESETS];
 
-export const MAX_USERS = 10;
-
 export const globalPresetValues = new Set(GLOBAL_OPTIONS.map((option) => option.value));
 export const serverPresetValues = new Set([
   ...SERVER_OPTIONS.map((option) => option.value),
