@@ -54,7 +54,7 @@ ensure_env_defaults() {
 
   telemetry_api_base_url="$(env_file_read_value "$ENV_FILE" 'VITE_DB_API_BASE_URL')"
   if [[ -z "$telemetry_api_base_url" ]]; then
-    telemetry_api_base_url="https://db.gamepanel.ovh/"
+    telemetry_api_base_url=""
   fi
 
   env_file_append_if_missing "$ENV_FILE" 'APP_INSTANCE_ID' "$(generate_uuid)"
