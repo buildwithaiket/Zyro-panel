@@ -34,7 +34,7 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         env:
-          VITE_DB_API_BASE_URL: https://example.invalid
+          VITE_DB_API_BASE_URL: ""
         run: |
           npm ci
           npm run build
