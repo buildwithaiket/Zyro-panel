@@ -647,7 +647,7 @@ main() {
   APP_GROUP="${GP_APP_GROUP:-gamepanel}"
   APP_USER="${GP_APP_USER:-gamepanel}"
   COMPOSE_PROJECT_NAME="${GP_COMPOSE_PROJECT_NAME:-gamepanel}"
-  DB_API_BASE_URL="${GP_DB_API_BASE_URL:-https://db.gamepanel.ovh/}"
+  DB_API_BASE_URL="${GP_DB_API_BASE_URL:-}"
   TRAEFIK_IMAGE="$(resolve_traefik_image)"
 
   APP_SOURCE_DIR="${APP_ROOT}/app"
